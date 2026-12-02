@@ -363,3 +363,280 @@ main { min-width: 0; }
   .page-hero { padding: 18px 0 14px; }
   .qti-meta-strip { padding: 9px 12px; font-size: 12px; }
 }
+
+/* ==========================================================================
+ * QTI Lab Shorts UX v3.0 — 3-Second Conclusion · 1-Tap Progressive Disclosure
+ * Toss-inspired minimal hierarchy · Mobile 390px Above-the-Fold optimized
+ * ========================================================================== */
+
+/* ── Slim Shorts Hero (60%+ height reduction vs legacy page-hero) ── */
+.shorts-hero {
+  padding: 14px 0 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.shorts-hero-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px;
+}
+.shorts-hero h1 {
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 800; line-height: 1.24; margin: 0; letter-spacing: -0.03em;
+}
+.shorts-hero-sub {
+  margin: 4px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.45;
+}
+.shorts-crumb {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11.5px; color: var(--subtle); margin-bottom: 4px;
+}
+.shorts-crumb a { color: var(--muted); }
+
+/* ── Home 3-Second Launcher ── */
+.shorts-home-top {
+  padding: 18px 0 12px;
+}
+.shorts-slogan {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800; line-height: 1.22; letter-spacing: -0.03em; margin: 0 0 10px;
+}
+.shorts-search-slim {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1.5px solid var(--border-strong);
+  border-radius: 12px; padding: 5px 6px 5px 12px; max-width: 560px;
+  box-shadow: var(--shadow-sm);
+}
+.shorts-search-slim:focus-within { border-color: var(--primary); box-shadow: var(--focus-ring); }
+.shorts-search-slim input {
+  flex: 1; min-width: 0; border: 0; background: transparent;
+  color: var(--text); font-size: 14px; outline: none; padding: 5px 0;
+}
+.shorts-search-slim button { padding: 7px 13px; font-size: 13px; border-radius: 8px; }
+
+.shorts-sec { padding: 14px 0 18px; }
+.shorts-sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.shorts-sec-head h2 { font-size: 17px; font-weight: 800; margin: 0; }
+
+/* Toss-style ultra-clean calculator launcher cards */
+.shorts-tool-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+.shorts-tool-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px; color: inherit; min-width: 0;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.shorts-tool-card:hover {
+  border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-md); color: inherit;
+}
+.shorts-tool-card.is-tender:hover { border-color: var(--tender); }
+.shorts-tool-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.shorts-tool-card h3 { font-size: 15.5px; font-weight: 800; line-height: 1.3; margin: 0; color: var(--ink); }
+.shorts-tool-q { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.42; }
+.shorts-tool-go {
+  font-size: 12.5px; font-weight: 700; color: var(--primary);
+  display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
+}
+.shorts-tool-card.is-tender .shorts-tool-go { color: var(--tender); }
+
+/* 10-Second Shorts Research Big-Number Cards (Home & Guides) */
+.shorts-card-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.shorts-stat-card {
+  display: flex; flex-direction: column; gap: 5px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 15px 16px; color: inherit; min-width: 0;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.shorts-stat-card:hover {
+  border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-md); color: inherit;
+}
+.shorts-stat-card.is-tender:hover { border-color: var(--tender); }
+.shorts-big-num {
+  font: 800 clamp(20px, 2vw, 24px) var(--font-num);
+  color: var(--primary); line-height: 1.18; letter-spacing: -0.02em;
+}
+.shorts-stat-card.is-tender .shorts-big-num { color: var(--tender); }
+.shorts-stat-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.36; }
+.shorts-stat-sub { font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: auto; }
+
+/* 1-Line Quick Replay Banner */
+.shorts-quick-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 16px; padding: 13px 18px; border-radius: 14px;
+  background: var(--banner-bg); color: var(--banner-text); margin: 6px 0 4px;
+}
+.shorts-quick-banner strong { color: var(--accent); }
+.shorts-quick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.shorts-quick-links a {
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; background: rgba(255,255,255,0.12); color: #FFFFFF;
+}
+.shorts-quick-links a.is-accent { background: var(--accent); color: #062A2E; }
+.shorts-quick-links a:hover { opacity: .9; }
+
+/* ── Guide 10-Second Shorts Verdict Card & 3-KPI Strip ── */
+.shorts-verdict {
+  background: var(--surface); border: 1px solid var(--border);
+  border-top: 4px solid var(--primary); border-radius: 16px;
+  padding: 18px 20px; margin: 14px 0 18px; box-shadow: var(--shadow-sm);
+}
+.shorts-verdict.is-tender { border-top-color: var(--tender); }
+.shorts-verdict-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 12px;
+}
+.shorts-verdict-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary);
+  font: 800 12px var(--font-display);
+}
+.shorts-verdict.is-tender .shorts-verdict-badge {
+  background: var(--tender-soft); color: var(--tender);
+}
+.shorts-kpi-strip {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+}
+.shorts-kpi {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 13px; min-width: 0;
+}
+.shorts-kpi-num {
+  font: 800 clamp(18px, 2.2vw, 24px) var(--font-num);
+  color: var(--ink); line-height: 1.2; overflow-wrap: anywhere;
+}
+.shorts-kpi-num.is-primary { color: var(--primary); }
+.shorts-kpi-num.is-tender { color: var(--tender); }
+.shorts-kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+.shorts-bullets {
+  list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 7px;
+}
+.shorts-bullets li {
+  display: flex; gap: 8px; align-items: baseline;
+  font-size: 14px; color: var(--text-body); line-height: 1.48;
+  padding: 8px 11px; border-radius: 10px; background: var(--bg);
+}
+.shorts-bullets .num-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+  background: var(--primary); color: var(--primary-ink);
+  font: 700 11px var(--font-num);
+}
+.shorts-verdict.is-tender .shorts-bullets .num-dot { background: var(--tender); color: #FFFFFF; }
+.shorts-cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── Native HTML <details class="qti-fold"> Progressive Disclosure Accordion ── */
+.qti-fold-stack {
+  display: grid; gap: 10px; margin: 16px 0 22px;
+}
+details.qti-fold {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm);
+  transition: border-color .15s;
+}
+details.qti-fold[open] { border-color: var(--border-strong); }
+details.qti-fold > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; min-height: 50px;
+  font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink);
+  user-select: none; transition: background-color .15s;
+}
+details.qti-fold > summary::-webkit-details-marker { display: none; }
+details.qti-fold > summary:hover { background: var(--bg); }
+details.qti-fold > summary .fold-title {
+  display: inline-flex; align-items: center; gap: 8px; min-width: 0;
+}
+details.qti-fold > summary .fold-arrow {
+  display: inline-block; font-size: 13px; color: var(--primary);
+  transition: transform .18s ease; flex-shrink: 0;
+}
+details.qti-fold[open] > summary .fold-arrow { transform: rotate(90deg); }
+details.qti-fold > summary .fold-hint {
+  font: 600 12px var(--font-body); color: var(--subtle);
+  white-space: nowrap; flex-shrink: 0;
+}
+.qti-fold-body {
+  padding: 4px 20px 20px; border-top: 1px solid var(--border);
+}
+.qti-fold-body.qti-prose { max-width: 100%; }
+.qti-fold-body h2:first-child { margin-top: 14px; }
+
+/* Centered Single-Column Container for Clean Shorts Tools & Guides */
+.shorts-wrap { max-width: 960px; margin: 0 auto; }
+
+/* Compact Horizontal Preset Bar & Mobile-First Calculator Order */
+.calc-shell.is-shorts {
+  margin: 12px 0 18px; padding: 16px 18px;
+}
+.calc-shell.is-shorts .calc-preset-bar {
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+  padding-bottom: 10px; margin-bottom: 12px; gap: 6px;
+}
+.calc-shell.is-shorts .calc-preset-bar::-webkit-scrollbar { display: none; }
+.calc-shell.is-shorts .calc-preset-btn { white-space: nowrap; flex-shrink: 0; padding: 5px 11px; font-size: 12px; }
+
+/* ── Mobile 390px Ultra-Clean Overrides ── */
+@media (max-width: 1024px) {
+  .shorts-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shorts-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Show Big Conclusion Number right above inputs on mobile/tablet so user sees answer in 0.5s */
+  .calc-shell.is-shorts .calc-results { order: -1; }
+}
+@media (max-width: 768px) {
+  .shorts-home-top { padding: 12px 0 8px; }
+  .shorts-slogan { font-size: 21px; margin-bottom: 8px; }
+  .shorts-sec { padding: 10px 0 14px; }
+  .shorts-tool-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .shorts-tool-card { padding: 12px 14px; gap: 4px; }
+  .shorts-tool-card h3 { font-size: 15px; }
+  .shorts-tool-q { font-size: 12.5px; }
+  .shorts-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .shorts-stat-card { padding: 12px; }
+  .shorts-big-num { font-size: 18px; }
+  .shorts-stat-title { font-size: 12.5px; }
+
+  .shorts-hero { padding: 10px 0 8px; }
+  .shorts-hero h1 { font-size: 19px; }
+  .shorts-hero-sub { font-size: 12.5px; }
+
+  .calc-shell.is-shorts { margin: 8px 0 14px; padding: 11px 12px; }
+  .calc-shell.is-shorts .calc-preset-lbl { display: none; }
+  .calc-shell.is-shorts .calc-preset-bar { padding-bottom: 8px; margin-bottom: 9px; }
+  .calc-shell.is-shorts .calc-grid { gap: 10px; }
+  .calc-shell.is-shorts .calc-results { padding: 9px; gap: 7px; }
+  .calc-shell.is-shorts .calc-highlight { padding: 10px 12px; }
+  .calc-shell.is-shorts .calc-highlight-lbl { font-size: 11px; margin-bottom: 2px; }
+  .calc-shell.is-shorts .calc-highlight-val { font-size: 21px; }
+  .calc-shell.is-shorts .calc-highlight-sub { font-size: 11.5px; margin-top: 3px; line-height: 1.35; }
+  .calc-shell.is-shorts .calc-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .calc-shell.is-shorts .calc-kpi { padding: 7px 9px; }
+  .calc-shell.is-shorts .calc-kpi-lbl { font-size: 10.8px; }
+  .calc-shell.is-shorts .calc-kpi-val { font-size: 14px; margin: 2px 0 1px; }
+  .calc-shell.is-shorts .calc-kpi-sub { font-size: 10.5px; line-height: 1.28; }
+  .calc-shell.is-shorts .calc-bar-box { padding: 8px 10px; gap: 6px; }
+  .calc-shell.is-shorts .calc-bar-head { font-size: 11.5px; }
+  .calc-shell.is-shorts .calc-bar-track { height: 7px; }
+  .calc-shell.is-shorts .calc-status-banner { padding: 7px 10px; font-size: 11.8px; line-height: 1.38; }
+  .calc-shell.is-shorts .calc-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .calc-shell.is-shorts .calc-field label { font-size: 11.8px; }
+  .calc-shell.is-shorts .calc-field .hint { display: none; }
+  .calc-shell.is-shorts .calc-input-row input,
+  .calc-shell.is-shorts .calc-input-row select { padding: 8px 6px 8px 9px; font-size: 13.5px; }
+
+  .shorts-verdict { padding: 14px; margin: 10px 0 14px; }
+  .shorts-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .shorts-kpi { padding: 9px 8px; }
+  .shorts-kpi-num { font-size: 15px; }
+  .shorts-kpi-lbl { font-size: 11px; }
+  .shorts-bullets li { font-size: 13px; padding: 7px 9px; }
+
+  details.qti-fold > summary { padding: 12px 14px; font-size: 14px; min-height: 46px; }
+  .qti-fold-body { padding: 4px 14px 16px; }
+}

@@ -119,32 +119,19 @@
     <a href="../about.html">랩 소개 · 검수 원칙</a>
   </nav>
 
-  <section class="page-hero">
-    <div class="qti-in">
-      <nav class="qti-breadcrumb" aria-label="현재 위치">
-        <a href="../">홈</a>
-        <span>/</span>
-        <a href="../#tools">계산기</a>
-        <span>/</span>
-        <span>2026 실업급여(구직급여) 수령액 계산기</span>
+  <section class="shorts-hero">
+    <div class="qti-in shorts-wrap">
+      <nav class="shorts-crumb" aria-label="현재 위치">
+        <a href="../">홈</a><span>/</span><a href="../#tools">계산기</a><span>/</span><span>2026 실업급여 계산기</span>
       </nav>
-      <span class="qti-eyebrow">EMPLOYMENT INSURANCE · UNEMPLOYMENT BENEFIT · 2026</span>
-      <h1>2026 실업급여(구직급여) 수령액·지급기간 계산기 &amp; 수급 실무 가이드</h1>
-      <p class="page-hero-lead">
-        2026년 최저임금(시급 10,320원)과 7년 만에 상향된 구직급여 1일 상한액(68,100원)·하한액(66,048원)을 반영해 만 나이, 가입기간, 퇴직 전 3개월 급여 기준 예상 수령액과 조기재취업수당을 계산합니다.
-      </p>
-      <div class="qti-meta-strip">
-        <span class="qti-meta-pill">2026 고용노동부 고시 반영</span>
-        <span><strong>검수:</strong> QTI Lab 운영자 (고용보험법·고용24 기준)</span>
-        <span><strong>기준일:</strong> 2026-12-02</span>
-        <span><strong>상한/하한:</strong> 68,100원 / 66,048원 (8시간)</span>
-      </div>
+      <h1>2026 실업급여(구직급여) 계산기</h1>
+      <p class="shorts-hero-sub">2026 상한 68,100원·하한 66,048원 반영 → 총 수령액·지급일수·조기재취업수당 계산</p>
     </div>
   </section>
 
-  <main class="qti-sec" style="padding-top:16px;">
-    <div class="qti-in">
-      <section class="calc-shell" aria-label="2026 실업급여 수령액 계산기">
+  <main class="qti-sec" style="padding-top:6px;">
+    <div class="qti-in shorts-wrap">
+      <section class="calc-shell is-shorts" aria-label="2026 실업급여 수령액 계산기">
         <div class="calc-preset-bar">
           <span class="calc-preset-lbl">빠른 시나리오</span>
           <button type="button" class="calc-preset-btn is-active" data-preset="mid40">40대 직장인 (가입 7년·월 420만)</button>
@@ -269,7 +256,10 @@
           </div>
         </div>
 
-        <div class="calc-breakdown-wrap">
+        <details class="qti-fold" style="margin-top:12px;">
+          <summary><span class="fold-title"><span class="fold-arrow">▸</span> 1차~최종 차수별(28일 주기) 예상 입금표 보기</span><span class="fold-hint">실시간 연동</span></summary>
+          <div class="qti-fold-body" style="padding-top:12px;">
+            <div class="calc-breakdown-wrap">
           <table class="calc-breakdown-table">
             <thead>
               <tr>
@@ -282,11 +272,18 @@
             <tbody id="res-ub-schedule"></tbody>
           </table>
         </div>
+          </div>
+        </details>
       </section>
 
-      <div class="editorial-layout">
-        <article class="editorial-article qti-prose">
-          <h2>1. 2026년 실업급여 산정 공식과 상한액·하한액 변화</h2>
+      <div class="qti-fold-stack">
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 계산 공식 · 실무 핵심 해설 보기</span>
+            <span class="fold-hint">공식 · 소정급여일수표 · 신청 5단계</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>1. 2026년 실업급여 산정 공식과 상한액·하한액 변화</h2>
           <p>
             2026년 실업급여(구직급여) 제도의 가장 큰 변화는 <strong>2019년 이후 7년 만에 1일 상한액이 66,000원에서 68,100원으로 상향 조정</strong>되었다는 점입니다. 2026년 시간당 최저임금이 10,320원으로 인상되면서 1일 8시간 기준 하한액(최저임금의 80% × 8시간 = 66,048원)이 기존 상한액(66,000원)을 초과하는 역전 현상이 발생했기 때문입니다.
           </p>
@@ -369,8 +366,16 @@
             <li><strong>퇴사 후 건강보험 임의계속가입제도 비교:</strong> 퇴사하면 직장가입자에서 지역가입자로 전환되면서 주택·재산 점수가 반영되어 보험료가 급증할 수 있습니다. 지역가입자 고지서를 받은 뒤 2개월 이내에 임의계속가입(최대 36개월간 직전 직장 본인부담금 수준 유지)과 가족 피부양자 등재 중 어느 쪽이 유리한지 반드시 계산기로 비교해 보시기 바랍니다.</li>
             <li><strong>실업크레딧(국민연금 75% 지원):</strong> 구직급여 수급 중 국민연금 실업크레딧을 신청하면 인정소득 기준 연금보험료의 75%를 국가가 지원하고 본인 25%만 부담해 최대 12개월간 가입기간을 인정받을 수 있습니다.</li>
           </ul>
+          </div>
+        </details>
 
-          <h2>5. 자주 묻는 질문 (FAQ)</h2>
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 자주 묻는 질문 (FAQ)</span>
+            <span class="fold-hint">핵심 5문항</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>5. 자주 묻는 질문 (FAQ)</h2>
           <div class="guide-faq">
             <details open>
               <summary>Q1. 2026년 실업급여는 월급이 높으면 일괄 월 204만 원인가요?</summary>
@@ -393,8 +398,23 @@
               <p>가능할 뿐 아니라 오히려 실업인정 재취업활동으로 인정받을 수 있는 경우가 많습니다. 다만 훈련과정 수강 시 훈련장려금 지급 요건과 실업인정 방식이 달라지므로 수강 신청 전 관할 고용센터 담당자와 사전 확인이 필요합니다.</p>
             </details>
           </div>
+          </div>
+        </details>
 
-          <div class="sources-box">
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 공식 출처 · 운영자 검수 기준 · 면책고지</span>
+            <span class="fold-hint">2026 기준일 · 원문 링크</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <div class="qti-meta-strip">
+        <span class="qti-meta-pill">2026 고용노동부 고시 반영</span>
+        <span><strong>검수:</strong> QTI Lab 운영자 (고용보험법·고용24 기준)</span>
+        <span><strong>기준일:</strong> 2026-12-02</span>
+        <span><strong>상한/하한:</strong> 68,100원 / 66,048원 (8시간)</span>
+      </div>
+
+<div class="sources-box">
             <h3>공식 출처 및 참고 자료</h3>
             <ul>
               <li>고용노동부·한국고용정보원 고용24 실업급여 안내 및 모의계산 (<a href="https://www.work24.go.kr/" target="_blank" rel="noopener noreferrer">work24.go.kr</a>)</li>
@@ -411,8 +431,12 @@
           <div class="qti-disclaimer">
             <strong>※ 면책고지:</strong> 본 계산기는 고용보험법 공개 기준에 따른 모의 산출 참고 도구입니다. 평균임금 산정 시 실제 3개월 총 일수(89~92일), 비과세 수당 제외 여부, 단시간 근로 소정근로시간 산정 등에 따라 고용센터 확정 금액과 소폭 차이가 발생할 수 있습니다.
           </div>
+          </div>
+        </details>
+      </div>
 
-          <h2>6. 퇴직·구직 기간 함께 점검해야 할 도구</h2>
+      <section class="qti-card qti-prose" style="max-width:100%;padding:18px 20px;">
+        <h2>6. 퇴직·구직 기간 함께 점검해야 할 도구</h2>
           <div class="related-grid">
             <a class="related-card" href="./health-insurance-local.html">
               <strong>건강보험 피부양자 탈락 vs 지역가입자 보험료 계산기</strong>
@@ -431,26 +455,7 @@
               <span>퇴직 후 금융소득 분리과세·피부양자 유지에 유리한 ISA 세제 계산</span>
             </a>
           </div>
-        </article>
-
-        <aside class="qti-sticky-rail">
-          <div class="qti-toc-card">
-            <div class="qti-toc-title">목차 (ON THIS PAGE)</div>
-            <nav class="qti-toc-list" id="qti-toc-list" aria-label="페이지 목차"></nav>
-          </div>
-          <div class="qti-toc-card">
-            <div class="qti-toc-title">QTI Lab 계산기 6종</div>
-            <div class="rail-list">
-              <a href="./ipo-deposit-margin.html">공모주 증거금·마통 이자 계산기</a>
-              <a href="./isa-vs-general.html">ISA vs 일반 주식계좌 절세 계산기</a>
-              <a href="./unemployment-benefit.html" class="is-current">2026 실업급여 수령액 계산기</a>
-              <a href="./health-insurance-local.html">건보 피부양자·지역가입자 계산기</a>
-              <a href="./jeonse-vs-wolse.html">전세대출 vs 월세 손익 비교기</a>
-              <a href="./g2b-bid-calculator.html">나라장터 복수예가·A값 계산기</a>
-            </div>
-          </div>
-        </aside>
-      </div>
+      </section>
     </div>
   </main>
 

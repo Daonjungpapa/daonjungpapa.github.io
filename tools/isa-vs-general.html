@@ -119,32 +119,19 @@
     <a href="../about.html">랩 소개 · 검수 원칙</a>
   </nav>
 
-  <section class="page-hero">
-    <div class="qti-in">
-      <nav class="qti-breadcrumb" aria-label="현재 위치">
-        <a href="../">홈</a>
-        <span>/</span>
-        <a href="../#tools">계산기</a>
-        <span>/</span>
-        <span>ISA 계좌 vs 일반 주식계좌 절세 비교 계산기</span>
+  <section class="shorts-hero">
+    <div class="qti-in shorts-wrap">
+      <nav class="shorts-crumb" aria-label="현재 위치">
+        <a href="../">홈</a><span>/</span><a href="../#tools">계산기</a><span>/</span><span>ISA vs 일반계좌 절세</span>
       </nav>
-      <span class="qti-eyebrow">TAX SAVING COMPARISON · ISA VS GENERAL ACCOUNT · 2026</span>
-      <h1>ISA 계좌 vs 일반 주식계좌 세금 절세 비교 계산기 (2026 기준)</h1>
-      <p class="page-hero-lead">
-        서민형(400만 원)·일반형(200만 원) 비과세 한도, 손익통산 상계 효과, 9.9% 분리과세, 그리고 만기 연금계좌(IRP·연금저축) 전환 추가 세액공제까지 일반 과세계좌(15.4%)와 항목별로 정밀 비교합니다.
-      </p>
-      <div class="qti-meta-strip">
-        <span class="qti-meta-pill">조세특례제한법 기준</span>
-        <span><strong>검수:</strong> QTI Lab 운영자 (국세청 홈택스·법령 원문 기준)</span>
-        <span><strong>기준일:</strong> 2026-12-02</span>
-        <span><strong>주의:</strong> 세법 개정 시 한도 변동 확인 필요</span>
-      </div>
+      <h1>ISA vs 일반 주식계좌 절세 계산기</h1>
+      <p class="shorts-hero-sub">서민형 400만·일반형 200만 비과세 · 손익통산 · 연금전환 추가 환급 즉시 비교</p>
     </div>
   </section>
 
-  <main class="qti-sec" style="padding-top:16px;">
-    <div class="qti-in">
-      <section class="calc-shell" aria-label="ISA 대 일반계좌 절세 비교 계산기">
+  <main class="qti-sec" style="padding-top:6px;">
+    <div class="qti-in shorts-wrap">
+      <section class="calc-shell is-shorts" aria-label="ISA 대 일반계좌 절세 비교 계산기">
         <div class="calc-preset-bar">
           <span class="calc-preset-lbl">빠른 시나리오</span>
           <button type="button" class="calc-preset-btn is-active" data-preset="worker">직장인 일반형 (연 2,000만·3년)</button>
@@ -268,7 +255,10 @@
           </div>
         </div>
 
-        <div class="calc-breakdown-wrap">
+        <details class="qti-fold" style="margin-top:12px;">
+          <summary><span class="fold-title"><span class="fold-arrow">▸</span> 일반계좌 vs ISA 항목별 세금 비교표 보기</span><span class="fold-hint">실시간 연동</span></summary>
+          <div class="qti-fold-body" style="padding-top:12px;">
+            <div class="calc-breakdown-wrap">
           <table class="calc-breakdown-table">
             <thead>
               <tr>
@@ -281,11 +271,18 @@
             <tbody id="res-isa-table"></tbody>
           </table>
         </div>
+          </div>
+        </details>
       </section>
 
-      <div class="editorial-layout">
-        <article class="editorial-article qti-prose">
-          <h2>1. ISA 계좌와 일반 주식계좌의 핵심 세제 차이 4가지</h2>
+      <div class="qti-fold-stack">
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 계산 공식 · 실무 핵심 해설 보기</span>
+            <span class="fold-hint">공식 · 일반 vs 서민형 표 · 3년 전략</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>1. ISA 계좌와 일반 주식계좌의 핵심 세제 차이 4가지</h2>
           <p>
             개인종합자산관리계좌(ISA, Individual Savings Account)는 하나의 계좌 안에서 국내 상장주식, 국내 상장 해외지수 ETF, 배당주, 리츠(REITs), 채권, 예적금 등 다양한 금융상품을 운용하면서 <strong>비과세·손익통산·저율 분리과세·연금전환 추가 세액공제</strong>라는 네 가지 세제 혜택을 동시에 적용받는 절세 바구니입니다.
           </p>
@@ -368,8 +365,16 @@
             <li><strong>3년 이후에도 유지하는 편이 나은 경우:</strong> 납입 원금이 아직 6,000만 원에 불과하고 배당·분배금 중심으로 1억 원 한도까지 채우며 장기 과세이연을 누리고 싶거나, 만기 시점에 평가손실이 커서 매도하기 곤란한 경우입니다.</li>
             <li><strong>주의사항 — 중도해지 추징:</strong> 의무가입기간 3년을 채우지 못하고 전액 해지하면(사망·해외이주·천재지변·퇴직·폐업 등 법정 특별해지 사유 제외) 그동안 받은 비과세·저율과세 혜택이 취소되고 일반계좌와 동일한 15.4% 세율로 추징됩니다. 급전이 필요할 때는 계좌를 깨지 말고 '납입원금 범위 내 부분인출'을 활용해야 합니다.</li>
           </ol>
+          </div>
+        </details>
 
-          <h2>5. 자주 묻는 질문 (FAQ)</h2>
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 자주 묻는 질문 (FAQ)</span>
+            <span class="fold-hint">핵심 5문항</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>5. 자주 묻는 질문 (FAQ)</h2>
           <div class="guide-faq">
             <details open>
               <summary>Q1. 국내 개별주식 매매차익은 원래 비과세인데 ISA에 넣으면 불리하지 않나요?</summary>
@@ -392,8 +397,23 @@
               <p>미국 현지 상장 ETF는 일반계좌에서 연간 250만 원 공제 후 22% 양도소득세(배당은 15%)가 부과됩니다. 반면 ISA 내 국내상장 해외ETF는 매매차익과 분배금을 합산해 200만/400만 원 비과세 및 초과분 9.9% 분리과세가 적용되므로, 연 250만 원 이하 소액 양도차익 구간인지, 배당·중장기 누적 수익 구간인지에 따라 본인에게 유리한 구조를 비교해야 합니다.</p>
             </details>
           </div>
+          </div>
+        </details>
 
-          <div class="sources-box">
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 공식 출처 · 운영자 검수 기준 · 면책고지</span>
+            <span class="fold-hint">2026 기준일 · 원문 링크</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <div class="qti-meta-strip">
+        <span class="qti-meta-pill">조세특례제한법 기준</span>
+        <span><strong>검수:</strong> QTI Lab 운영자 (국세청 홈택스·법령 원문 기준)</span>
+        <span><strong>기준일:</strong> 2026-12-02</span>
+        <span><strong>주의:</strong> 세법 개정 시 한도 변동 확인 필요</span>
+      </div>
+
+<div class="sources-box">
             <h3>공식 출처 및 참고 자료</h3>
             <ul>
               <li>국가법령정보센터 조세특례제한법 제91조의18 (개인종합자산관리계좌에 대한 과세특례) (<a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">law.go.kr</a>)</li>
@@ -409,8 +429,12 @@
           <div class="qti-disclaimer">
             <strong>※ 면책고지:</strong> 본 계산기는 절세 구조 이해를 돕기 위한 단순 모의 산출 도구이며, 개별 세무 자문이나 금융상품 가입 권유가 아닙니다. 실제 과세액은 보유 상품별 과세표준(국내주식 매매차익 비과세, 채권 이자, 해외원천징수세액 이중과세 조정 등) 및 금융소득종합과세 해당 여부에 따라 달라질 수 있습니다.
           </div>
+          </div>
+        </details>
+      </div>
 
-          <h2>6. 함께 보면 좋은 관련 도구 및 가이드</h2>
+      <section class="qti-card qti-prose" style="max-width:100%;padding:18px 20px;">
+        <h2>6. 함께 보면 좋은 관련 도구 및 가이드</h2>
           <div class="related-grid">
             <a class="related-card" href="../guides/tax-saving-checklist-2026.html">
               <strong>2026 직장인·퇴직자·개인투자자 필수 절세 체크리스트</strong>
@@ -429,26 +453,7 @@
               <span>대출이자·월세액·보증금 기회비용·월세 세액공제까지 종합 비교</span>
             </a>
           </div>
-        </article>
-
-        <aside class="qti-sticky-rail">
-          <div class="qti-toc-card">
-            <div class="qti-toc-title">목차 (ON THIS PAGE)</div>
-            <nav class="qti-toc-list" id="qti-toc-list" aria-label="페이지 목차"></nav>
-          </div>
-          <div class="qti-toc-card">
-            <div class="qti-toc-title">QTI Lab 계산기 6종</div>
-            <div class="rail-list">
-              <a href="./ipo-deposit-margin.html">공모주 증거금·마통 이자 계산기</a>
-              <a href="./isa-vs-general.html" class="is-current">ISA vs 일반 주식계좌 절세 계산기</a>
-              <a href="./unemployment-benefit.html">2026 실업급여 수령액 계산기</a>
-              <a href="./health-insurance-local.html">건보 피부양자·지역가입자 계산기</a>
-              <a href="./jeonse-vs-wolse.html">전세대출 vs 월세 손익 비교기</a>
-              <a href="./g2b-bid-calculator.html">나라장터 복수예가·A값 계산기</a>
-            </div>
-          </div>
-        </aside>
-      </div>
+      </section>
     </div>
   </main>
 

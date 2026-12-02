@@ -112,34 +112,47 @@
     <a href="../about.html">랩 소개 · 검수 원칙</a>
   </nav>
 
-  <section class="page-hero">
-    <div class="qti-in">
-      <nav class="qti-breadcrumb" aria-label="현재 위치">
-        <a href="../">홈</a>
-        <span>/</span>
-        <a href="../#guides">연구 가이드</a>
-        <span>/</span>
-        <span>공모주 상장당일 초반 1시간 분봉·거래량·상대회전율 해석</span>
+  <section class="shorts-hero">
+    <div class="qti-in shorts-wrap">
+      <nav class="shorts-crumb" aria-label="현재 위치">
+        <a href="../">홈</a><span>/</span><a href="../#guides">10초 쇼츠 리서치</a><span>/</span><span>상장일 초반 1시간 분봉 해석</span>
       </nav>
-      <span class="qti-eyebrow">IPO INTRADAY MICROSTRUCTURE · 09:00–10:00 FLOW</span>
-      <h1>공모주 상장당일 초반 1시간(09:00~10:00) 분봉·거래량·상대회전율 해석 가이드</h1>
-      <p class="page-hero-lead">
-        신규 상장 종목은 일봉 캔들 하나만 보면 장중 수급의 80% 이상을 놓치게 됩니다. 개장 초반 60분(09:00~10:00) 동안 발생하는 거래량 집중, 실질유통물량 대비 상대회전율, VWAP과 장중 두 가지 수급 형태(BULL_HOLD vs BEAR_FADE)를 객관적 데이터 기준으로 읽는 방법을 정리합니다.
-      </p>
-      <div class="qti-meta-strip">
-        <span class="qti-meta-pill">상장일 8초 분봉 리플레이 연계</span>
-        <span><strong>데이터 출처:</strong> KRX 정규장 1분봉·5분봉 · DART 유통물량 공시</span>
-        <span><strong>검수:</strong> QTI Lab 운영자</span>
-        <span><strong>갱신일:</strong> 2026-12-02</span>
-      </div>
+      <h1>공모주 상장일 초반 1시간(09:00~10:00) 분봉 해석</h1>
+      <p class="shorts-hero-sub">개장 60분 거래량 집중, 상대회전율, VWAP으로 읽는 상장일 수급 구조</p>
     </div>
   </section>
 
-  <main class="qti-sec" style="padding-top:16px;">
-    <div class="qti-in">
-      <div class="editorial-layout">
-        <article class="editorial-article qti-prose">
-          <div class="qti-summary-box">
+  <main class="qti-sec" style="padding-top:6px;">
+    <div class="qti-in shorts-wrap">
+      <section class="shorts-verdict" aria-label="10초 쇼츠 핵심 결론">
+        <div class="shorts-verdict-head">
+          <span class="shorts-verdict-badge">10초 쇼츠 결론 · 09:00~10:00</span>
+          <span class="xs muted">2026-12-02 운영자 검수</span>
+        </div>
+        <div class="shorts-kpi-strip">
+          <div class="shorts-kpi"><div class="shorts-kpi-num is-primary">73.3%</div><div class="shorts-kpi-lbl">종가<시초가(윗꼬리)</div></div>
+          <div class="shorts-kpi"><div class="shorts-kpi-num is-primary">85.8%</div><div class="shorts-kpi-lbl">VWAP 종가 분산 기여</div></div>
+          <div class="shorts-kpi"><div class="shorts-kpi-num">09:00~10:00</div><div class="shorts-kpi-lbl">일 거래량 핵심 집중</div></div>
+        </div>
+        <ul class="shorts-bullets">
+          <li><span class="num-dot">1</span><span>3.5년 직상장 225건 중 <strong>73.3%(165건)</strong>는 시초가 아래로 마감(BEAR_FADE), <strong>26.7%(60건)</strong>만 시초가 이상을 유지했습니다.</span></li>
+          <li><span class="num-dot">2</span><span>상장일 종가 변동의 <strong>85.8%</strong>는 초반 대량 체결이 형성하는 평균단가(VWAP) 구간에서 설명되었습니다.</span></li>
+          <li><span class="num-dot">3</span><span>전체 주식수가 아닌 <strong>실질유통주식수 대비 상대회전율(100%=1바퀴)</strong>로 손바뀜 속도를 읽어야 정확합니다.</span></li>
+        </ul>
+        <div class="shorts-cta-row">
+          <a class="qti-btn qti-btn-primary" href="https://ipo.qtilab.com/#home-ipo-intraday-replay" style="font-size:13px;padding:8px 13px;">8초 분봉 리플레이 바로가기 →</a>
+          <a class="qti-btn qti-btn-ghost" href="../tools/ipo-deposit-margin.html" style="font-size:13px;padding:8px 13px;">청약 증거금·이자 계산기</a>
+        </div>
+      </section>
+
+      <div class="qti-fold-stack">
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 초반 1시간 복기 이유 · BULL_HOLD vs BEAR_FADE 실측표</span>
+            <span class="fold-hint">225건 장중 형태 비교</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <div class="qti-summary-box">
             <h2>핵심 3줄 요약 (초반 1시간 분봉 복기 프레임워크)</h2>
             <ul>
               <li><strong>장중 2대 수급 형태 실측:</strong> 3.5년 직상장 225건 중 시초가 이상으로 종가를 마감한 <strong>BULL_HOLD는 26.7%(60건, 종가 중앙 +132.3%)</strong>, 시초가 아래로 밀린 <strong>BEAR_FADE는 73.3%(165건, 종가 중앙 +23.1%)</strong>로 관측되었습니다.</li>
@@ -198,8 +211,16 @@
           <p>
             흥미로운 점은 기관 수요예측 경쟁률(V6) 평균이 BULL_HOLD(857.3:1)와 BEAR_FADE(879.1:1)에서 거의 비슷했다는 사실입니다. 두 흐름을 가른 것은 기관 경쟁률이 아니라 <strong>실질유통비율(21.9% vs 29.4%)과 최종 의무보유확약(35.9% vs 21.2%)의 차이</strong>였습니다. 즉 장중 매도 출회 가능한 물량 총량이 가벼울수록 개장 초반 차익매물을 소화한 뒤에도 시초가 위에서 가격을 방어하는 빈도가 높았습니다.
           </p>
+          </div>
+        </details>
 
-          <h2>3. 상대회전율(Relative Turnover) 계산 공식과 구간별 해석</h2>
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 상대회전율 공식·구간표 · 09:00~10:00 4구간 체크 · VWAP 분산 분해</span>
+            <span class="fold-hint">공식 · 시간대 4구간</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>3. 상대회전율(Relative Turnover) 계산 공식과 구간별 해석</h2>
           <p>
             HTS나 MTS 기본 화면에 표시되는 '거래량 회전율'은 대부분 전체 상장주식수를 분모로 사용합니다. 그러나 공모주는 최대주주·특수관계인·기관 의무보유확약으로 전체 주식의 65%~85%가 상장일 매매가 불가능하게 묶여 있습니다. 따라서 전체 주식수 기준 회전율 50%는 실제로는 <strong>유통 가능 주식수 기준 200%~300%(2~3바퀴 손바뀜)</strong>에 해당할 수 있습니다.
           </p>
@@ -260,8 +281,16 @@
           <p>
             이 수치가 시사하는 실무적 의미는 간결합니다. 상장일 장 마감 직전에 급반전하는 예외적인 사례도 있지만, 대다수 종목의 상장일 성적표는 <strong>대량 거래가 집중되는 초반 시간대에 형성된 평균 체결단가(VWAP)와 유통물량 손바뀜 속도</strong>에 의해 이미 큰 틀이 결정됩니다. QTI Lab의 <strong>IPO 8초 분봉 리플레이 도구</strong>는 상장 당일 16:30 정규장 데이터가 확정된 뒤 09:00~15:30 5분봉 전체와 09:00~10:00 1분봉 확대 화면을 8초 타임랩스로 재현하여, 이러한 장중 수급 분기점을 사후 복기할 수 있도록 설계되었습니다.
           </p>
+          </div>
+        </details>
 
-          <h2>6. 자주 묻는 질문 (FAQ)</h2>
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 자주 묻는 질문 (FAQ)</span>
+            <span class="fold-hint">핵심 4문항</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>6. 자주 묻는 질문 (FAQ)</h2>
           <div class="guide-faq">
             <details open>
               <summary>Q1. 상장 당일 시초가는 어떤 범위에서 결정되나요?</summary>
@@ -280,8 +309,23 @@
               <p>아닙니다. 드물지만 시초가가 이미 공모가의 400%(상한가) 부근에서 체결되어 매도 호가가 거의 나오지 않는 초강세 품절 종목에서는 초반 거래량과 상대회전율이 오히려 매우 낮게 나타납니다. 따라서 상대회전율은 반드시 가격 위치(공모가 대비 배수 및 상한가 잠김 여부)와 함께 해석해야 합니다.</p>
             </details>
           </div>
+          </div>
+        </details>
 
-          <div class="sources-box">
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> 공식 출처 · 운영자 검수 기준 · 면책고지</span>
+            <span class="fold-hint">1차 원문 · 비자문 고지</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <div class="qti-meta-strip">
+        <span class="qti-meta-pill">상장일 8초 분봉 리플레이 연계</span>
+        <span><strong>데이터 출처:</strong> KRX 정규장 1분봉·5분봉 · DART 유통물량 공시</span>
+        <span><strong>검수:</strong> QTI Lab 운영자</span>
+        <span><strong>갱신일:</strong> 2026-12-02</span>
+      </div>
+
+<div class="sources-box">
             <h3>공식 출처 및 참고 자료</h3>
             <ul>
               <li>한국거래소(KRX) 유가증권·코스닥시장 업무규정 (신규상장종목 가격제한폭 60%~400% 및 VI 제도) (<a href="https://www.krx.co.kr/" target="_blank" rel="noopener noreferrer">krx.co.kr</a>)</li>
@@ -297,8 +341,12 @@
           <div class="qti-disclaimer">
             <strong>※ 면책고지 (투자권유 비해당):</strong> 본 가이드는 상장 당일 체결량·분봉·상대회전율 등 과거 시장 미시구조 데이터를 객관적으로 이해하고 사후 복기하기 위한 교육·정보 아카이브입니다. QTI Lab은 유사투자자문업자가 아니며 특정 시점의 매수·매도 타이밍이나 수익률을 권유·보장하지 않습니다.
           </div>
+          </div>
+        </details>
+      </div>
 
-          <h2>7. 바로 활용할 수 있는 관련 도구 및 리서치</h2>
+      <section class="qti-card qti-prose" style="max-width:100%;padding:18px 20px;">
+        <h2>7. 바로 활용할 수 있는 관련 도구 및 리서치</h2>
           <div class="related-grid">
             <a class="related-card" href="https://ipo.qtilab.com/#home-ipo-intraday-replay">
               <strong>상장일 8초 분봉·거래량 리플레이 직접 체험하기</strong>
@@ -317,24 +365,7 @@
               <span>확약·유통물량·경쟁률 7대 변수 입력으로 과거 유사 종목 비교</span>
             </a>
           </div>
-        </article>
-
-        <aside class="qti-sticky-rail">
-          <div class="qti-toc-card">
-            <div class="qti-toc-title">목차 (ON THIS PAGE)</div>
-            <nav class="qti-toc-list" id="qti-toc-list" aria-label="페이지 목차"></nav>
-          </div>
-          <div class="qti-toc-card">
-            <div class="qti-toc-title">심층 연구 가이드 4편</div>
-            <div class="rail-list">
-              <a href="./ipo-lockup-float-backtest.html">3.5년 IPO 확약·유통물량 실측 연구</a>
-              <a href="./ipo-day1-first-hour-flow.html" class="is-current">상장일 초반 1시간 분봉·회전율 해석</a>
-              <a href="./g2b-qualification-comparison.html">2026 조달청 vs 지자체 적격심사 비교</a>
-              <a href="./tax-saving-checklist-2026.html">2026 직장인·퇴직자 절세 체크리스트</a>
-            </div>
-          </div>
-        </aside>
-      </div>
+      </section>
     </div>
   </main>
 
