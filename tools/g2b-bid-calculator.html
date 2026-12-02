@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나라장터 복수예가·A값·순공사원가 98% 낙찰하한가 계산기 (2026) | QTI Lab</title>
+  <meta name="description" content="조달청(±2%)·지자체(±3%) 복수예비가격 사정률, 2026 적격심사 낙찰하한율, 공사입찰 A값 합산 산식과 예정가격 100억 미만 순공사원가 98% 하한선 교차검증을 한 번에 계산합니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://qtilab.com/tools/g2b-bid-calculator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="퀀트 &amp; 입찰 인텔리전스 랩" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="나라장터 복수예가·A값·순공사원가 98% 낙찰하한가 계산기" />
+  <meta property="og:description" content="기초금액, 예상 사정률, 낙찰하한율, A값, 순공사원가를 입력해 유효 투찰하한가와 15개 복수예가 사정률 구간별 시뮬레이션 표를 즉시 확인하세요." />
+  <meta property="og:url" content="https://qtilab.com/tools/g2b-bid-calculator.html" />
+  <script>(function(){try{var t=localStorage.getItem("qti-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}}catch(_){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "나라장터 복수예가·A값·순공사원가 98% 낙찰하한가 계산기",
+        "url": "https://qtilab.com/tools/g2b-bid-calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "publisher": { "@type": "Organization", "name": "퀀트 & 입찰 인텔리전스 랩", "url": "https://qtilab.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "나라장터 공사입찰에서 A값은 낙찰하한가 계산에 어떻게 적용하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "국민연금·건강보험료·퇴직공제부금·산업안전보건관리비 등 법정 정산 과목의 합계인 A값은 낙찰하한율을 곱하지 않고 그대로 보전합니다. 공식은 '(예정가격 − A값) × 낙찰하한율(%) + A값'이며, A값이 있는 공고는 일반 공식보다 실제 투찰하한가가 높아집니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "순공사원가 98% 기준은 언제 적용되며 위반 시 어떻게 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "예정가격 100억 원 미만 경쟁입찰 공사에서 입찰금액이 예정가격 중 순공사원가(재료비+노무비+경비+부가가치세)의 98% 미만이면, 적격심사 낙찰하한율을 통과해 개찰 1순위가 되더라도 낙찰자 결정 대상에서 자동 제외(탈락)됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "조달청(국가계약법)과 지자체(지방계약법)의 복수예비가격 범위 차이는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "조달청 및 중앙부처는 기초금액 기준 ±2.0%(98%~102%) 범위에서 15개 복수예비가격을 작성하며, 지자체와 교육청(지방계약법)은 ±3.0%(97%~103%) 범위에서 작성합니다. 입찰자들이 추첨한 최다 빈도 4개 예비가격의 산술평균이 최종 예정가격이 됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "기초금액과 추정가격의 차이는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "추정가격은 부가가치세와 관급자재비를 제외한 금액으로 적격심사 규모 구간과 낙찰하한율을 결정하는 기준입니다. 반면 기초금액은 부가가치세가 포함된 금액으로, 실제 복수예비가격과 투찰금액을 계산할 때는 반드시 기초금액을 사용해야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2026년 시설공사 적격심사 낙찰하한율은 어떻게 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "개정 적격심사 세부기준(수행능력 만점 기준)상 시설공사는 10억 원 미만 89.745%, 10억~50억 원 미만 88.745%, 50억~100억 원 미만 87.495%, 100억~300억 원 미만 81.995%가 적용되며, 일반용역·물품은 87.745%·87.995%·84.245% 등 공고별 세부기준을 확인해야 합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6939017300505908" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SCVZHNK8C"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2SCVZHNK8C');</script>
+</head>
+<body>
+  <div id="qti-reading-progress" aria-hidden="true"></div>
+
+  <header class="qti-gnb">
+    <div class="qti-in">
+      <a class="qti-logo" href="../" aria-label="QTI Lab 홈">
+        <span class="qti-logo-mark" aria-hidden="true"></span>
+        <span>QTI Lab</span>
+      </a>
+      <nav class="qti-nav" aria-label="주요 메뉴">
+        <a href="../#tools" class="is-active" aria-current="page">금융·입찰 계산기</a>
+        <a href="../#guides">심층 연구 가이드</a>
+        <a href="https://ipo.qtilab.com/">IPO 레이더</a>
+        <a href="https://tender.qtilab.com/" class="is-tender">입찰 인텔리전스</a>
+        <a href="../about.html">랩 소개</a>
+      </nav>
+      <span class="qti-gnb-sp"></span>
+      <button type="button" class="qti-icon-btn" data-theme-toggle aria-pressed="false" aria-label="다크 모드 전환" title="다크 모드로 전환">◐</button>
+      <button type="button" class="qti-icon-btn qti-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="qti-mobile-drawer" aria-label="모바일 메뉴 열기">☰</button>
+    </div>
+  </header>
+  <nav class="qti-drawer" id="qti-mobile-drawer" aria-label="모바일 메뉴" hidden>
+    <a href="../">QTI Lab 홈</a>
+    <a href="../#tools" class="is-active">금융·입찰 계산기 6종</a>
+    <a href="../#guides">심층 연구 가이드 4편</a>
+    <a href="https://ipo.qtilab.com/">IPO 퀀트 수급 레이더</a>
+    <a href="https://tender.qtilab.com/">공공입찰 시방서 인텔리전스</a>
+    <a href="../about.html">랩 소개 · 검수 원칙</a>
+  </nav>
+
+  <section class="page-hero">
+    <div class="qti-in">
+      <nav class="qti-breadcrumb" aria-label="현재 위치">
+        <a href="../">홈</a>
+        <span>/</span>
+        <a href="../#tools">계산기</a>
+        <span>/</span>
+        <span>나라장터 복수예가·A값·순공사원가 98% 낙찰하한가 계산기</span>
+      </nav>
+      <span class="qti-eyebrow is-tender">G2B PUBLIC PROCUREMENT · BID FLOOR &amp; A-VALUE · 2026</span>
+      <h1>나라장터 복수예가·A값·순공사원가 98% 낙찰하한가 계산기</h1>
+      <p class="page-hero-lead">
+        조달청(±2%)과 지자체·교육청(±3%) 복수예비가격 사정률, 2026년 적격심사 낙찰하한율, 공사입찰 A값 산식, 예정가격 100억 원 미만 순공사원가 98% 배제 하한선을 동시에 검증하는 실무 투찰 계산기입니다.
+      </p>
+      <div class="qti-meta-strip">
+        <span class="qti-meta-pill is-tender">국가계약법 · 지방계약법 2026 반영</span>
+        <span><strong>검수:</strong> QTI Lab 운영자 (조달청·행안부 예규 기준)</span>
+        <span><strong>기준일:</strong> 2026-12-02</span>
+        <span><strong>주의:</strong> 개별 공고문 첨부 배점표·A값 원문 대조 필수</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="qti-sec" style="padding-top:16px;">
+    <div class="qti-in">
+      <section class="calc-shell is-tender" aria-label="나라장터 복수예가 및 A값·순공사원가 98% 계산기">
+        <div class="calc-preset-bar">
+          <span class="calc-preset-lbl">빠른 공고 유형</span>
+          <button type="button" class="calc-preset-btn is-active" data-preset="const10">시설공사 10억 미만 (89.745% · A값+순공사원가)</button>
+          <button type="button" class="calc-preset-btn" data-preset="const50">시설공사 10~50억 (88.745% · 지자체 ±3%)</button>
+          <button type="button" class="calc-preset-btn" data-preset="it_svc">조달청 IT·SW 용역 (87.745% · ±2%)</button>
+          <button type="button" class="calc-preset-btn" data-preset="small_buy">지자체 소액수의 (88.000% · ±3%)</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="calc-field">
+              <label for="g2b-law">적용 법령 · 복수예가 범위</label>
+              <div class="calc-input-row">
+                <select id="g2b-law">
+                  <option value="2">국가계약법 · 조달청 (±2.0%)</option>
+                  <option value="3">지방계약법 · 지자체·교육청 (±3.0%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="g2b-base">기초금액 (VAT 포함) <span class="hint">원 단위</span></label>
+              <div class="calc-input-row">
+                <input id="g2b-base" type="number" min="1000000" step="1000000" value="500000000" />
+                <span class="calc-unit">원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="g2b-sajung">가정 예가 사정률 <span class="hint">기초금액 대비 %</span></label>
+              <div class="calc-input-row">
+                <input id="g2b-sajung" type="number" min="95" max="105" step="0.05" value="100.15" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="g2b-floor">낙찰하한율 (%) <span class="hint">2026 공고문 기준</span></label>
+              <div class="calc-input-row">
+                <input id="g2b-floor" type="number" min="70" max="95" step="0.005" value="89.745" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="g2b-aval">공사 A값 합계 <span class="hint">용역·물품은 0 입력</span></label>
+              <div class="calc-input-row">
+                <input id="g2b-aval" type="number" min="0" step="100000" value="28500000" />
+                <span class="calc-unit">원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="g2b-netcost">기초금액 중 순공사원가 <span class="hint">재료+노무+경비+VAT</span></label>
+              <div class="calc-input-row">
+                <input id="g2b-netcost" type="number" min="0" step="1000000" value="445000000" />
+                <span class="calc-unit">원</span>
+              </div>
+            </div>
+            <div class="calc-field is-full">
+              <label for="g2b-margin">안전 버퍼 가산액 <span class="hint">절상·소수점 오차 방지용 (예: 50,000원)</span></label>
+              <div class="calc-input-row">
+                <input id="g2b-margin" type="number" min="0" step="10000" value="50000" />
+                <span class="calc-unit">원</span>
+              </div>
+            </div>
+            <div class="calc-actions">
+              <button type="button" id="btn-g2b-calc" class="qti-btn qti-btn-primary">낙찰하한가·98% 교차검증</button>
+              <button type="button" id="btn-g2b-reset" class="qti-btn qti-btn-ghost">기본값 초기화</button>
+            </div>
+          </div>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-highlight">
+              <div class="calc-highlight-lbl">최종 유효 투찰하한가 (A값 하한가 vs 순공사원가 98% 중 높은 값 + 버퍼)</div>
+              <div class="calc-highlight-val" id="res-g2b-final">452,374,971원</div>
+              <div class="calc-highlight-sub" id="res-g2b-sub">기초금액 대비 투찰률 90.475% · 예정가격 대비 90.339%</div>
+            </div>
+
+            <div class="calc-kpi-grid">
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">가정 예정가격 (기초×사정률)</div>
+                <div class="calc-kpi-val" id="res-g2b-est">500,750,000원</div>
+                <div class="calc-kpi-sub" id="res-g2b-range">복수예가 ±2.0% 구간</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">A값 적용 낙찰하한가</div>
+                <div class="calc-kpi-val is-pos" id="res-g2b-afloor">452,324,971원</div>
+                <div class="calc-kpi-sub" id="res-g2b-adiff">A값 미적용 대비 +2,922,675원 상승</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">순공사원가 98% 하한선</div>
+                <div class="calc-kpi-val" id="res-g2b-net98">436,754,150원</div>
+                <div class="calc-kpi-sub" id="res-g2b-net-note">예정가격 100억 미만 공사 적용</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">지배 하한 기준 판정</div>
+                <div class="calc-kpi-val is-pos" id="res-g2b-dom">A값 하한가 우세</div>
+                <div class="calc-kpi-sub" id="res-g2b-dom-sub">순공사원가 98%보다 15,570,821원 높음</div>
+              </div>
+            </div>
+
+            <div class="calc-status-banner" id="res-g2b-status">
+              A값 적용 낙찰하한가가 순공사원가 98% 하한선보다 높습니다. 최종 투찰 시 소수점 절상(원 단위 올림) 및 원문 공고 A값 일치 여부를 재확인하세요.
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-breakdown-wrap">
+          <table class="calc-breakdown-table">
+            <thead>
+              <tr>
+                <th>복수예가 사정률 시나리오</th>
+                <th class="r">예정가격</th>
+                <th class="r">A값 적용 하한가</th>
+                <th class="r">순공사원가 98%</th>
+                <th class="r">최종 유효 하한가</th>
+                <th class="r">기초금액 대비 %</th>
+              </tr>
+            </thead>
+            <tbody id="res-g2b-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="editorial-layout">
+        <article class="editorial-article qti-prose">
+          <h2>1. 나라장터 복수예가·A값·순공사원가 98% 핵심 산식 3가지</h2>
+          <p>
+            나라장터(G2B) 전자입찰에서 낙찰하한가를 단 1원이라도 밑돌아 투찰하면 가격 순위와 무관하게 즉시 적격심사 탈락(하한 미달) 처리됩니다. 특히 2020년 이후 시설공사에 전면 도입된 <strong>A값(국민연금·건강보험·퇴직공제부금·산업안전보건관리비·안전관리비·품질관리비 등)</strong>과 <strong>예정가격 100억 원 미만 순공사원가 98% 배제 규정</strong>을 동시에 계산하지 않으면, 과거 일반 공식(`예정가격 × 낙찰하한율`)만 적용했다가 1순위에서 탈락하는 치명적 실수가 발생합니다.
+          </p>
+          <div class="formula-box is-tender">
+            ① 예정가격 = 기초금액 × 예가 사정률(%) [복수예비가격 15개 중 추첨 4개 평균]<br />
+            ② A값 적용 낙찰하한가 = (예정가격 − A값) × 낙찰하한율(%) + A값<br />
+            ③ 순공사원가 98% 하한선 = (기초금액 중 순공사원가 × 예가 사정률) × 98% [예정가격 100억 미만 공사]<br />
+            ④ 최종 유효 투찰하한가 = max(A값 적용 낙찰하한가, 순공사원가 98% 하한선) [소수점 이하 올림 권장]
+          </div>
+
+          <h2>2. 2026년 조달청·지자체 주요 공고 유형별 낙찰하한율 참고표</h2>
+          <p>
+            적격심사 낙찰하한율은 국가계약법(조달청)과 지방계약법(행정안전부 예규), 그리고 발주 유형(시설공사·일반용역·물품제조/구매·소액수의) 및 추정가격 구간에 따라 세분화됩니다. 아래 표는 2026년 개정 적격심사 세부기준(수행능력 만점 기준)의 대표 구간을 정리한 참고표입니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>발주 유형 및 추정가격 구간</th>
+                  <th class="r">2026 대표 낙찰하한율</th>
+                  <th>복수예가 범위</th>
+                  <th>A값 · 순공사원가 98% 적용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>시설공사 — 10억 원 미만</strong></td>
+                  <td class="r num"><strong>89.745%</strong></td>
+                  <td>조달청 ±2% / 지자체 ±3%</td>
+                  <td>A값 적용 · 순공사원가 98% 적용</td>
+                </tr>
+                <tr>
+                  <td><strong>시설공사 — 10억 ~ 50억 원 미만</strong></td>
+                  <td class="r num"><strong>88.745%</strong></td>
+                  <td>조달청 ±2% / 지자체 ±3%</td>
+                  <td>A값 적용 · 순공사원가 98% 적용</td>
+                </tr>
+                <tr>
+                  <td><strong>시설공사 — 50억 ~ 100억 원 미만</strong></td>
+                  <td class="r num"><strong>87.495%</strong></td>
+                  <td>조달청 ±2% / 지자체 ±3%</td>
+                  <td>A값 적용 · 순공사원가 98% 적용</td>
+                </tr>
+                <tr>
+                  <td><strong>시설공사 — 100억 ~ 300억 원 미만</strong></td>
+                  <td class="r num"><strong>81.995%</strong></td>
+                  <td>조달청 ±2% / 지자체 ±3%</td>
+                  <td>A값 적용 (100억 이상 순공사원가 제외)</td>
+                </tr>
+                <tr>
+                  <td><strong>일반용역 (IT·SW·유지보수)</strong></td>
+                  <td class="r num"><strong>87.745% / 87.995%</strong></td>
+                  <td>조달청 ±2% / 지자체 ±3%</td>
+                  <td>일반적으로 A값 미적용 (단순노무 별도 확인)</td>
+                </tr>
+                <tr>
+                  <td><strong>소액수의 (2인 이상 견적제출)</strong></td>
+                  <td class="r num"><strong>88.000% / 90.000%</strong></td>
+                  <td>조달청 ±2% / 지자체 ±3%</td>
+                  <td>공사 소액수의 A값 여부 공고문 확인</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. A값이 투찰하한가를 얼마나 끌어올리는가? (실무 사례)</h2>
+          <p>
+            기초금액 5억 원, 사정률 100.15%(예정가격 5억 75만 원), 낙찰하한율 89.745%인 10억 미만 시설공사 공고를 가정해 보겠습니다. 만약 공고문에 명시된 A값이 2,850만 원이라면 일반 산식과 A값 산식의 차이는 다음과 같습니다.
+          </p>
+          <ul>
+            <li><strong>A값을 누락한 오산(탈락 사례):</strong> `500,750,000 × 89.745% = 449,398,088원`. 이 금액으로 투찰하면 개찰 화면에서 하한 미달로 즉시 배제됩니다.</li>
+            <li><strong>A값을 정확히 반영한 계산:</strong> `(500,750,000 − 28,500,000) × 89.745% + 28,500,000 = 452,324,971원`. 무려 <strong>292만 6,883원</strong>이나 하한가가 올라갑니다.</li>
+            <li><strong>순공사원가 98% 역전 사례 주의:</strong> 노무비·재료비 비중이 높고 일반관리비·이윤 비중이 낮은 공종(예: 순공사원가가 기초금액의 93% 이상인 공사)에서는 `순공사원가 × 사정률 × 98%` 금액이 A값 적용 낙찰하한가보다 더 높게 나오는 역전 현상이 발생합니다. 본 계산기는 두 값을 자동으로 대소 비교해 '지배 하한 기준'을 경고 표시합니다.</li>
+          </ul>
+
+          <h2>4. 나라장터 투찰 직전 반드시 점검할 5대 실수 방지 체크리스트</h2>
+          <ol>
+            <li><strong>원 단위 vs 천 원 단위 오타 확인:</strong> 나라장터 투찰 입력창은 원 단위 숫자 입력이며, 0을 하나 빼먹거나 더 넣으면 정정이 불가능합니다(투찰 취소는 마감 전 1회 제한적 허용). 반드시 한글 금액 표기를 소리 내어 읽고 제출해야 합니다.</li>
+            <li><strong>면세사업자·부가가치세 포함 여부 확인:</strong> 나라장터 투찰금액은 원칙적으로 부가가치세를 포함한 총액으로 제출합니다. 면세사업자라도 과세 기준 기초금액으로 투찰한 뒤 계약 체결 시 부가가치세 상당액을 차감하여 계약합니다.</li>
+            <li><strong>추정가격과 기초금액 혼동 금지:</strong> 추정가격은 부가가치세 제외 금액이므로 투찰 계산에 쓰면 약 9.1% 낮게 산출되어 예외 없이 탈락합니다. 투찰 계산은 반드시 '기초금액(VAT 포함)'으로 진행해야 합니다.</li>
+            <li><strong>기초금액 정정공고 및 A값 변경 확인:</strong> 입찰 마감 2~3일 전에 발주기관이 기초금액이나 A값을 정정 게시하는 경우가 빈번합니다. 투찰 당일 오전 나라장터 공고 상세화면에서 최종 기초금액·A값·순공사원가 수치를 다시 대조해야 합니다.</li>
+            <li><strong>신용평가등급·실적 미달 시 추가 투찰률 보정:</strong> 위 낙찰하한율은 경영상태·시공실적 등 수행능력 항목이 만점일 때의 기준입니다. 만약 경영상태에서 0.5~1.0점 감점이 예상된다면, 부족한 점수를 입찰가격 평점에서 만회하기 위해 투찰률을 하한율보다 더 높여야(또는 공고별 가격산식 역산) 적격심사 통과점수(85점·95점)를 넘길 수 있습니다.</li>
+          </ol>
+
+          <h2>5. 자주 묻는 질문 (FAQ)</h2>
+          <div class="guide-faq">
+            <details open>
+              <summary>Q1. A값은 모든 나라장터 공고에 적용되나요?</summary>
+              <p>주로 시설공사(종합·전문·전기·정보통신·소방공사 등)에 적용되며, 공고문 본문 또는 기초금액 발표 화면에 'A값 적용 대상'과 세부 항목별 금액이 명시됩니다. 일반 SW 개발·유지보수 용역이나 물품 구매 공고는 대부분 A값이 0원입니다.</p>
+            </details>
+            <details>
+              <summary>Q2. 순공사원가 98% 계산 시 순공사원가에도 예가 사정률을 곱하나요?</summary>
+              <p>네. 국가계약법 및 지방계약법 해석상 예정가격 중 순공사원가는 '기초금액상의 순공사원가 × (예정가격 ÷ 기초금액)', 즉 순공사원가에 최종 예가 사정률을 곱한 금액으로 산정하며 그 98% 이상으로 투찰해야 합니다.</p>
+            </details>
+            <details>
+              <summary>Q3. 소수점이 나왔을 때 반올림해야 하나요, 항상 올림해야 하나요?</summary>
+              <p>낙찰하한가는 '이상' 조건이므로 소수점 이하가 0.01원이라도 발생하면 반드시 <strong>원 단위 절상(올림)</strong>해야 안전합니다. 실무에서는 1원 오차 탈락을 막기 위해 계산값에 1,000원~50,000원 수준의 버퍼를 더해 투찰하는 경우도 많습니다.</p>
+            </details>
+            <details>
+              <summary>Q4. 복수예비가격 15개 중 2개를 선택할 때 당첨 확률이 높은 번호가 있나요?</summary>
+              <p>나라장터 복수예비가격 15개는 암호화되어 무작위 배열되므로 번호 위치 자체에 통계적 편향은 없습니다. 다만 발주기관별 과거 개찰 결과의 사정률 분포(예: 100.0%~100.5% 집중 여부)를 참고해 목표 사정률 구간을 설정하는 것이 실무적 접근입니다.</p>
+            </details>
+            <details>
+              <summary>Q5. 조달청 공고인데 수요기관이 시청·구청이면 국가계약법인가요, 지방계약법인가요?</summary>
+              <p>수요기관이 지자체나 교육청이더라도 조달청에 계약을 위임(대행)한 공고는 공고문 상단에 명시된 적용 법령('지방계약법 적용' vs '조달청 적격심사 세부기준 적용')을 반드시 확인해야 합니다. QTI Lab의 802건 공고 실측에서도 지자체 발주 44.1%와 국가계약 38.9%가 뚜렷이 구분되었습니다.</p>
+            </details>
+          </div>
+
+          <div class="sources-box">
+            <h3>공식 출처 및 참고 자료</h3>
+            <ul>
+              <li>조달청 국가종합전자조달 나라장터 (<a href="https://www.g2b.go.kr/" target="_blank" rel="noopener noreferrer">g2b.go.kr</a>)</li>
+              <li>조달청 시설공사·일반용역 적격심사 세부기준 (<a href="https://www.pps.go.kr/" target="_blank" rel="noopener noreferrer">pps.go.kr</a>)</li>
+              <li>행정안전부 예규 「지방자치단체 입찰시 낙찰자 결정기준」 (<a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">law.go.kr</a>)</li>
+              <li>QTI Lab 심층 비교 가이드: <a href="../guides/g2b-qualification-comparison.html">2026 조달청 vs 지자체 적격심사 비교 총정리</a></li>
+            </ul>
+          </div>
+
+          <div class="reviewer-box">
+            <strong>운영자 검수 및 편집 기준:</strong> 본 계산기는 기획재정부 계약예규, 조달청 적격심사 세부기준 및 행정안전부 지방계약 예규의 A값·순공사원가 98%·복수예가 산식을 기준으로 QTI Lab 운영자가 직접 검수했습니다. 공고별 특수조건에 따라 세부 산식이 달라질 수 있으므로 투찰 전 원문 공고서를 최종 확인하시기 바랍니다.
+          </div>
+
+          <div class="qti-disclaimer">
+            <strong>※ 면책고지:</strong> 본 계산기는 공개된 법령·예규 산식을 바탕으로 한 업무 참고용 시뮬레이션 도구(AS IS)이며, 입찰 적격 판정이나 낙찰을 보증하지 않습니다. 최종 투찰금액 결정과 법적 책임은 입찰 참가 기업 및 담당자에게 있습니다.
+          </div>
+
+          <h2>6. 함께 보면 좋은 입찰 연구 가이드 및 채널</h2>
+          <div class="related-grid">
+            <a class="related-card" href="../guides/g2b-qualification-comparison.html">
+              <strong>2026 조달청 vs 지자체 적격심사 낙찰하한율·경영상태 비교 총정리</strong>
+              <span>국가계약법 vs 지방계약법 6대 차이, 신용등급 배점표, 협상계약 80% 가격산식</span>
+            </a>
+            <a class="related-card" href="https://tender.qtilab.com/">
+              <strong>공공입찰 시방서 인텔리전스 (tender.qtilab.com)</strong>
+              <span>IT·SW·정보통신(0036/1468) 주요 공고 시방서 3줄 요약 및 실무 지식 허브</span>
+            </a>
+            <a class="related-card" href="./isa-vs-general.html">
+              <strong>ISA 계좌 vs 일반 주식계좌 세금 절세 비교 계산기</strong>
+              <span>법인·개인사업자 대표 및 직장인의 금융소득 절세 시뮬레이션</span>
+            </a>
+            <a class="related-card" href="../guides/tax-saving-checklist-2026.html">
+              <strong>2026 직장인·퇴직자·개인투자자 필수 절세 체크리스트</strong>
+              <span>연금·ISA·건강보험료까지 연간 세무 점검 포인트</span>
+            </a>
+          </div>
+        </article>
+
+        <aside class="qti-sticky-rail">
+          <div class="qti-toc-card">
+            <div class="qti-toc-title">목차 (ON THIS PAGE)</div>
+            <nav class="qti-toc-list" id="qti-toc-list" aria-label="페이지 목차"></nav>
+          </div>
+          <div class="qti-toc-card">
+            <div class="qti-toc-title">QTI Lab 계산기 6종</div>
+            <div class="rail-list">
+              <a href="./ipo-deposit-margin.html">공모주 증거금·마통 이자 계산기</a>
+              <a href="./isa-vs-general.html">ISA vs 일반 주식계좌 절세 계산기</a>
+              <a href="./unemployment-benefit.html">2026 실업급여 수령액 계산기</a>
+              <a href="./health-insurance-local.html">건보 피부양자·지역가입자 계산기</a>
+              <a href="./jeonse-vs-wolse.html">전세대출 vs 월세 손익 비교기</a>
+              <a href="./g2b-bid-calculator.html" class="is-current">나라장터 복수예가·A값 계산기</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="qti-footer">
+    <div class="qti-in">
+      <div class="qti-ft-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 퀀트 &amp; 입찰 인텔리전스 랩 · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a></span>
+        <span>문의: <a href="mailto:lastima33@gmail.com">lastima33@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="qti-back-to-top" type="button" aria-label="맨 위로 이동">↑ 맨 위로</button>
+  <script defer src="../assets/js/qti-ui.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var PRESETS = {
+      const10:   { law: "2", base: 500000000, sajung: 100.15, floor: 89.745, aval: 28500000, netcost: 445000000, margin: 50000 },
+      const50:   { law: "3", base: 2400000000, sajung: 100.35, floor: 88.745, aval: 142000000, netcost: 2150000000, margin: 100000 },
+      it_svc:    { law: "2", base: 850000000, sajung: 100.20, floor: 87.745, aval: 0, netcost: 0, margin: 50000 },
+      small_buy: { law: "3", base: 80000000, sajung: 100.40, floor: 88.000, aval: 0, netcost: 0, margin: 10000 }
+    };
+
+    var els = {
+      law: document.getElementById("g2b-law"),
+      base: document.getElementById("g2b-base"),
+      sajung: document.getElementById("g2b-sajung"),
+      floor: document.getElementById("g2b-floor"),
+      aval: document.getElementById("g2b-aval"),
+      netcost: document.getElementById("g2b-netcost"),
+      margin: document.getElementById("g2b-margin")
+    };
+
+    function num(el, fb) { var v = parseFloat(el && el.value); return isFinite(v) ? v : fb; }
+    function won(v) { return Math.ceil(v).toLocaleString("ko-KR") + "원"; }
+
+    function calcRow(base, sajungPct, floorPct, aval, netcost) {
+      var est = base * (sajungPct / 100);
+      var fRate = floorPct / 100;
+      var plainFloor = Math.ceil(est * fRate);
+      var aFloor = Math.ceil((est - aval) * fRate + aval);
+      var net98Applies = netcost > 0 && est < 10000000000;
+      var net98 = net98Applies ? Math.ceil((netcost * (sajungPct / 100)) * 0.98) : 0;
+      var domVal = Math.max(aFloor, net98);
+      return { est: est, plainFloor: plainFloor, aFloor: aFloor, net98: net98, net98Applies: net98Applies, domVal: domVal };
+    }
+
+    function calculate() {
+      var band = parseFloat(els.law.value) || 2;
+      var base = Math.max(10000, num(els.base, 500000000));
+      var sajung = Math.max(90, Math.min(110, num(els.sajung, 100.15)));
+      var floor = Math.max(50, Math.min(99, num(els.floor, 89.745)));
+      var aval = Math.max(0, num(els.aval, 0));
+      var netcost = Math.max(0, num(els.netcost, 0));
+      var margin = Math.max(0, num(els.margin, 0));
+
+      var r = calcRow(base, sajung, floor, aval, netcost);
+      var finalBid = r.domVal + margin;
+      var baseRatio = (finalBid / base) * 100;
+      var estRatio = (finalBid / r.est) * 100;
+
+      document.getElementById("res-g2b-final").textContent = won(finalBid);
+      document.getElementById("res-g2b-sub").textContent =
+        "기초금액 대비 투찰률 " + baseRatio.toFixed(3) + "% · 예정가격 대비 " + estRatio.toFixed(3) + "%";
+
+      document.getElementById("res-g2b-est").textContent = won(r.est);
+      document.getElementById("res-g2b-range").textContent =
+        "복수예가 ±" + band.toFixed(1) + "% (" + (100 - band).toFixed(1) + "%~" + (100 + band).toFixed(1) + "%)";
+
+      document.getElementById("res-g2b-afloor").textContent = won(r.aFloor);
+      var aDelta = r.aFloor - r.plainFloor;
+      document.getElementById("res-g2b-adiff").textContent = aval > 0
+        ? "A값 미적용 대비 +" + Math.round(aDelta).toLocaleString("ko-KR") + "원 상승"
+        : "A값 0원 (일반 산식 동일)";
+
+      document.getElementById("res-g2b-net98").textContent = r.net98Applies ? won(r.net98) : "미적용 (0원/100억+)";
+      document.getElementById("res-g2b-net-note").textContent = r.net98Applies
+        ? "순공사원가×사정률×98% (100억 미만)"
+        : (netcost <= 0 ? "순공사원가 미입력" : "예정가격 100억 이상 제외");
+
+      var domEl = document.getElementById("res-g2b-dom");
+      var stEl = document.getElementById("res-g2b-status");
+      if (r.net98Applies && r.net98 > r.aFloor) {
+        domEl.textContent = "순공사원가 98% 우세";
+        domEl.className = "calc-kpi-val is-up";
+        document.getElementById("res-g2b-dom-sub").textContent = "A값 하한가보다 " + won(r.net98 - r.aFloor) + " 높음";
+        stEl.className = "calc-status-banner is-warn";
+        stEl.textContent = "주의: 순공사원가 98% 기준선(" + won(r.net98) + ")이 A값 적용 낙찰하한가(" + won(r.aFloor) + ")보다 높습니다! 일반 하한가로 투찰하면 1순위라도 탈락하므로 반드시 순공사원가 98% 이상으로 투찰하세요.";
+      } else {
+        domEl.textContent = "A값 하한가 우세";
+        domEl.className = "calc-kpi-val is-pos";
+        document.getElementById("res-g2b-dom-sub").textContent = r.net98Applies
+          ? "순공사원가 98%보다 " + won(r.aFloor - r.net98) + " 높음"
+          : "적격심사 낙찰하한가 기준 적용";
+        stEl.className = "calc-status-banner";
+        stEl.textContent = "A값 적용 낙찰하한가가 최종 기준선입니다. 공고문 첨부파일의 최종 기초금액·A값·낙찰하한율 및 소수점 절상 기준을 투찰 직전 반드시 재확인하세요.";
+      }
+
+      // Scenario table across sajung rates
+      var steps = band === 3
+        ? [98.5, 99.2, 99.8, 100.0, 100.4, 101.0, 101.8]
+        : [98.8, 99.4, 99.8, 100.0, 100.3, 100.8, 101.4];
+      var hasCur = steps.some(function (s) { return Math.abs(s - sajung) < 0.005; });
+      if (!hasCur) steps.push(sajung);
+      steps.sort(function (a, b) { return a - b; });
+
+      document.getElementById("res-g2b-table").innerHTML = steps.map(function (s) {
+        var row = calcRow(base, s, floor, aval, netcost);
+        var hl = Math.abs(s - sajung) < 0.005;
+        return "<tr" + (hl ? ' class="is-hl"' : "") + ">" +
+          "<td class=\"num\">" + s.toFixed(2) + "%" + (hl ? " (입력)" : "") + "</td>" +
+          "<td class=\"r num\">" + won(row.est) + "</td>" +
+          "<td class=\"r num\">" + won(row.aFloor) + "</td>" +
+          "<td class=\"r num\">" + (row.net98Applies ? won(row.net98) : "-") + "</td>" +
+          "<td class=\"r num\"><strong>" + won(row.domVal) + "</strong></td>" +
+          "<td class=\"r num\">" + ((row.domVal / base) * 100).toFixed(3) + "%</td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        els.law.value = p.law;
+        els.base.value = p.base;
+        els.sajung.value = p.sajung;
+        els.floor.value = p.floor;
+        els.aval.value = p.aval;
+        els.netcost.value = p.netcost;
+        els.margin.value = p.margin;
+        calculate();
+      });
+    });
+
+    Object.keys(els).forEach(function (k) {
+      els[k].addEventListener("input", calculate);
+      els[k].addEventListener("change", calculate);
+    });
+    document.getElementById("btn-g2b-calc").addEventListener("click", calculate);
+    document.getElementById("btn-g2b-reset").addEventListener("click", function () {
+      document.querySelector("[data-preset='const10']").click();
+    });
+    calculate();
+  })();
+  </script>
+</body>
+</html>

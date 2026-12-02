@@ -1,5 +1,6 @@
-User-agent: *
-Allow: /
-
+Sitemap: https://qtilab.com/sitemap.xml
 Sitemap: https://ipo.qtilab.com/sitemap.xml
 Sitemap: https://tender.qtilab.com/sitemap.xml
+
+User-agent: *
+Allow: /

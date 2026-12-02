@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전세대출 vs 월세 총주거비용 손익 비교 계산기 (기회비용 포함) | QTI Lab</title>
+  <meta name="description" content="전세 보증금, 전세대출 금리, 월세 보증금과 월차임, 자기자본 예적금 기회비용, 전세보증보험료 및 연말정산 월세 세액공제까지 반영해 전세와 월세의 2년 총주거비용을 정밀 비교합니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://qtilab.com/tools/jeonse-vs-wolse.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="퀀트 &amp; 입찰 인텔리전스 랩" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="전세대출 vs 월세 총주거비용 손익 비교 계산기 (기회비용 포함)" />
+  <meta property="og:description" content="대출이자 + 자기자본 기회비용 + 보증보험료 vs 월세 + 세액공제 환급액을 1원 단위로 비교하고 손익분기 전월세 전환율을 확인하세요." />
+  <meta property="og:url" content="https://qtilab.com/tools/jeonse-vs-wolse.html" />
+  <script>(function(){try{var t=localStorage.getItem("qti-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}}catch(_){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "전세대출 vs 월세 총주거비용 손익 비교 계산기",
+        "url": "https://qtilab.com/tools/jeonse-vs-wolse.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "publisher": { "@type": "Organization", "name": "퀀트 & 입찰 인텔리전스 랩", "url": "https://qtilab.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "전세대출과 월세 비교 시 왜 자기자본 기회비용을 포함해야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "전세에 묶인 자기자본(내 돈)은 매달 현금으로 빠져나가지는 않지만, 정기예금이나 채권·파킹통장에 예치했을 때 얻을 수 있는 세후 이자 수익을 포기하는 비용이 발생합니다. 내 돈 기회비용을 포함해야 월세와 공정한 총주거비용 비교가 가능합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "전월세 전환율이란 무엇이며 어떻게 비교하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "전월세 전환율은 '연간 월세 합계 ÷ (전세 보증금 − 월세 보증금) × 100'으로 산출합니다. 계산된 시장 전월세 전환율이 본인의 전세대출 금리(및 자기자본 세후 기회비용)보다 높으면 전세가 유리하고, 낮으면 월세가 유리합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "월세 세액공제 요건과 공제율은 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "무주택 세대주(또는 요건 충족 세대원)로서 총급여 8,000만 원 이하(종합소득 7,000만 원 이하) 근로자가 국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하 주택에 거주하는 경우, 연간 월세 지급액 최대 1,000만 원 한도로 15%(총급여 5,500만 원 이하는 17%)를 세액공제 받을 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "전세보증금 반환보증보험료는 보통 얼마나 나오나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HUG(주택도시보증공사)·HF·SGI 등 기관과 주택 유형(아파트 vs 빌라·오피스텔), 부채비율(전세가율)에 따라 통상 보증금의 연 0.115%~0.154% 수준이 부과됩니다. 3억 원 아파트 전세 2년 계약 기준 약 70만~90만 원 내외입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "전세대출 원리금 상환액도 연말정산 소득공제가 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "무주택 세대주 근로자가 국민주택규모(85㎡) 이하 주택 임차를 위해 차입한 주택임차차입금의 원리금 상환액은 40% 소득공제(주택청약저축 공제와 합산 연 400만 원 한도) 대상이 됩니다. 본 계산기에서는 보수적 비교를 위해 기본 월세 세액공제를 먼저 반영하고 해설에서 임차차입금 공제 병행 효과를 함께 안내합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6939017300505908" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SCVZHNK8C"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2SCVZHNK8C');</script>
+</head>
+<body>
+  <div id="qti-reading-progress" aria-hidden="true"></div>
+
+  <header class="qti-gnb">
+    <div class="qti-in">
+      <a class="qti-logo" href="../" aria-label="QTI Lab 홈">
+        <span class="qti-logo-mark" aria-hidden="true"></span>
+        <span>QTI Lab</span>
+      </a>
+      <nav class="qti-nav" aria-label="주요 메뉴">
+        <a href="../#tools" class="is-active" aria-current="page">금융·입찰 계산기</a>
+        <a href="../#guides">심층 연구 가이드</a>
+        <a href="https://ipo.qtilab.com/">IPO 레이더</a>
+        <a href="https://tender.qtilab.com/" class="is-tender">입찰 인텔리전스</a>
+        <a href="../about.html">랩 소개</a>
+      </nav>
+      <span class="qti-gnb-sp"></span>
+      <button type="button" class="qti-icon-btn" data-theme-toggle aria-pressed="false" aria-label="다크 모드 전환" title="다크 모드로 전환">◐</button>
+      <button type="button" class="qti-icon-btn qti-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="qti-mobile-drawer" aria-label="모바일 메뉴 열기">☰</button>
+    </div>
+  </header>
+  <nav class="qti-drawer" id="qti-mobile-drawer" aria-label="모바일 메뉴" hidden>
+    <a href="../">QTI Lab 홈</a>
+    <a href="../#tools" class="is-active">금융·입찰 계산기 6종</a>
+    <a href="../#guides">심층 연구 가이드 4편</a>
+    <a href="https://ipo.qtilab.com/">IPO 퀀트 수급 레이더</a>
+    <a href="https://tender.qtilab.com/">공공입찰 시방서 인텔리전스</a>
+    <a href="../about.html">랩 소개 · 검수 원칙</a>
+  </nav>
+
+  <section class="page-hero">
+    <div class="qti-in">
+      <nav class="qti-breadcrumb" aria-label="현재 위치">
+        <a href="../">홈</a>
+        <span>/</span>
+        <a href="../#tools">계산기</a>
+        <span>/</span>
+        <span>전세대출 vs 월세 총주거비용 손익 비교 계산기</span>
+      </nav>
+      <span class="qti-eyebrow">HOUSING COST COMPARISON · JEONSE VS MONTHLY RENT · 2026</span>
+      <h1>전세대출 vs 월세 총주거비용 손익 비교 계산기 (기회비용 포함)</h1>
+      <p class="page-hero-lead">
+        전세대출 이자만 단순 비교하면 자기자본 기회비용, 전세보증보험료, 월세 세액공제 환급액이 빠져 왜곡된 결론이 나옵니다. 2년(24개월) 실질 총주거비용과 손익분기 전월세 전환율을 한 번에 비교하세요.
+      </p>
+      <div class="qti-meta-strip">
+        <span class="qti-meta-pill">2026 월세 세액공제(한도 1,000만) 반영</span>
+        <span><strong>검수:</strong> QTI Lab 운영자 (국세청·주택임대차보호법 기준)</span>
+        <span><strong>기준일:</strong> 2026-12-02</span>
+        <span><strong>비교 항목:</strong> 이자 + 기회비용 + 보증보험 vs 월세 − 세액공제</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="qti-sec" style="padding-top:16px;">
+    <div class="qti-in">
+      <section class="calc-shell" aria-label="전세대출 대 월세 손익 비교 계산기">
+        <div class="calc-preset-bar">
+          <span class="calc-preset-lbl">빠른 시나리오</span>
+          <button type="button" class="calc-preset-btn is-active" data-preset="apt35">수도권 아파트 (전세 3.5억 vs 5천/120만)</button>
+          <button type="button" class="calc-preset-btn" data-preset="youth">청년 버팀목 저금리 (전세 2억·연 2.4% vs 2천/75만)</button>
+          <button type="button" class="calc-preset-btn" data-preset="semi">반전세 비교 (전세 5억 vs 2억/110만)</button>
+          <button type="button" class="calc-preset-btn" data-preset="highrate">고금리·투자 기회비용 5% (전세 4억 vs 5천/135만)</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="calc-field">
+              <label for="jw-j-dep">전세 보증금</label>
+              <div class="calc-input-row">
+                <input id="jw-j-dep" type="number" min="1000" step="1000" value="35000" />
+                <span class="calc-unit">만원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="jw-j-loan">전세대출 금액 <span class="hint">나머지는 자기자본</span></label>
+              <div class="calc-input-row">
+                <input id="jw-j-loan" type="number" min="0" step="1000" value="25000" />
+                <span class="calc-unit">만원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="jw-loan-rate">전세대출 연 금리</label>
+              <div class="calc-input-row">
+                <input id="jw-loan-rate" type="number" min="0" max="15" step="0.1" value="3.8" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="jw-ins-rate">전세보증보험 연 요율 <span class="hint">HUG 약 0.128%</span></label>
+              <div class="calc-input-row">
+                <input id="jw-ins-rate" type="number" min="0" max="1" step="0.01" value="0.13" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="jw-w-dep">월세 보증금</label>
+              <div class="calc-input-row">
+                <input id="jw-w-dep" type="number" min="0" step="500" value="5000" />
+                <span class="calc-unit">만원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="jw-w-rent">월세 (월차임)</label>
+              <div class="calc-input-row">
+                <input id="jw-w-rent" type="number" min="0" step="5" value="120" />
+                <span class="calc-unit">만원</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="jw-opp-rate">자기자본 연 기대수익률 <span class="hint">세전 예적금·채권 기준</span></label>
+              <div class="calc-input-row">
+                <input id="jw-opp-rate" type="number" min="0" max="15" step="0.1" value="3.2" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="jw-tax-credit">월세 세액공제 적용</label>
+              <div class="calc-input-row">
+                <select id="jw-tax-credit">
+                  <option value="0.15" selected>적용 15% (총급여 5,500만~8,000만)</option>
+                  <option value="0.17">적용 17% (총급여 5,500만 이하)</option>
+                  <option value="0">미적용 (유주택·소득초과 등)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-field is-full">
+              <label for="jw-months">계약(거주) 기간 <span class="hint">표준 임대차 24개월</span></label>
+              <div class="calc-input-row">
+                <input id="jw-months" type="number" min="6" max="120" step="6" value="24" />
+                <span class="calc-unit">개월</span>
+              </div>
+            </div>
+            <div class="calc-actions">
+              <button type="button" id="btn-jw-calc" class="qti-btn qti-btn-primary">총주거비용 비교하기</button>
+              <button type="button" id="btn-jw-reset" class="qti-btn qti-btn-ghost">기본값 초기화</button>
+            </div>
+          </div>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-highlight">
+              <div class="calc-highlight-lbl" id="res-jw-winner-lbl">24개월 총주거비용 비교 결과</div>
+              <div class="calc-highlight-val" id="res-jw-winner">전세가 월 123,000원 유리</div>
+              <div class="calc-highlight-sub" id="res-jw-sub">24개월 누적 총비용 차이 2,952,000원 · 시장 전월세 전환율 4.80%</div>
+            </div>
+
+            <div class="calc-kpi-grid">
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">전세 월 환산 실질비용</div>
+                <div class="calc-kpi-val is-pos" id="res-j-month">1,054,800원</div>
+                <div class="calc-kpi-sub" id="res-j-sub">이자 79.2만 + 기회비용 22.6만 + 보증 3.8만</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">월세 월 환산 실질비용</div>
+                <div class="calc-kpi-val" id="res-w-month">1,187,800원</div>
+                <div class="calc-kpi-sub" id="res-w-sub">월세 120만 + 기회비용 11.3만 − 세액공제 12.5만</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">시장 전월세 전환율</div>
+                <div class="calc-kpi-val" id="res-jw-conv">4.80%</div>
+                <div class="calc-kpi-sub" id="res-jw-bep">손익분기 월세 약 107만원</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">월세 세액공제 연간 환급</div>
+                <div class="calc-kpi-val is-pos" id="res-jw-refund">1,500,000원 / 년</div>
+                <div class="calc-kpi-sub">연 한도 1,000만 원 기준</div>
+              </div>
+            </div>
+
+            <div class="calc-bar-box">
+              <div class="calc-bar-row">
+                <div class="calc-bar-head"><span>전세 총주거비용 (<span id="lbl-m1">24</span>개월)</span><strong class="num" id="bar-j-txt">25,315,200원</strong></div>
+                <div class="calc-bar-track"><div class="calc-bar-fill" id="bar-j" style="width:88%"></div></div>
+              </div>
+              <div class="calc-bar-row">
+                <div class="calc-bar-head"><span>월세 총주거비용 (<span id="lbl-m2">24</span>개월)</span><strong class="num" id="bar-w-txt">28,507,200원</strong></div>
+                <div class="calc-bar-track"><div class="calc-bar-fill is-alt" id="bar-w" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <div class="calc-status-banner" id="res-jw-banner">
+              전월세 전환율(4.80%)이 대출금리(3.80%)보다 높아 전세 비용이 유리합니다. 단, 계약 전 등기부등본 근저당과 HUG 보증보험 가입 가능 여부를 반드시 확인하세요.
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-breakdown-wrap">
+          <table class="calc-breakdown-table">
+            <thead>
+              <tr>
+                <th>비용 구성 항목 (<span id="tbl-months">24</span>개월 기준)</th>
+                <th class="r">전세 (전세대출 활용)</th>
+                <th class="r">월세 (보증금+월차임)</th>
+                <th class="r">차이 (전세 − 월세)</th>
+              </tr>
+            </thead>
+            <tbody id="res-jw-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="editorial-layout">
+        <article class="editorial-article qti-prose">
+          <h2>1. 전세 vs 월세 공정 비교를 위한 총주거비용 산출 공식</h2>
+          <p>
+            많은 임차인이 "전세대출 월 이자 80만 원 vs 월세 120만 원"처럼 매달 통장에서 나가는 현금 흐름만 단순 비교해 전세가 항상 유리하다고 판단합니다. 그러나 이 방식은 <strong>전세 보증금에 묶이는 자기자본(내 돈)의 세후 기회비용</strong>, <strong>전세보증금 반환보증보험료</strong>, 그리고 <strong>월세 세액공제 환급금</strong>이라는 세 가지 큰 변수를 누락한 계산입니다.
+          </p>
+          <p>
+            예를 들어 전세에 내 돈 1억 원을 묶어두면 연 3.2%(세후 약 2.71%) 정기예금 기준으로만 따져도 2년 동안 약 541만 원(월 약 22.6만 원)의 이자 수익을 포기하는 셈입니다. 반대로 월세 거주자는 총급여 8,000만 원 이하 무주택 근로자 요건을 충족하면 연간 최대 150만~170만 원(월 12.5만~14.2만 원 상당)을 연말정산으로 돌려받을 수 있습니다.
+          </p>
+          <div class="formula-box">
+            ① 전세 월 실질비용 = (전세대출액 × 대출금리 ÷ 12) + (전세 자기자본 × 세후 기회비용률 ÷ 12) + (전세보증금 × 보증보험요율 ÷ 12)<br />
+            ② 월세 월 실질비용 = 월차임 + (월세 자기자본 × 세후 기회비용률 ÷ 12) − (월세 세액공제 연 환급액 ÷ 12)<br />
+            ③ 세후 기회비용률 = 입력 기대수익률 × (1 − 0.154) [이자소득세 15.4% 반영]<br />
+            ④ 시장 전월세 전환율(%) = (월차임 × 12) ÷ (전세보증금 − 월세보증금) × 100
+          </div>
+
+          <h2>2. 금리 구간별 전세 vs 월세 손익분기 전환율 비교표</h2>
+          <p>
+            전세와 월세의 유불리를 3초 만에 가늠하는 가장 강력한 기준은 <strong>시장 전월세 전환율과 본인의 가중평균 자금조달금리(대출금리 + 내 돈 세후 기회비용)</strong>를 비교하는 것입니다. 아래 표는 월세 세액공제 미적용 기준과 적용 기준(15% 공제 가정)에서 전세가 유리해지는 전환율 분기점을 정리한 참고표입니다.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>본인 전세대출 금리</th>
+                  <th>대표 대출 유형</th>
+                  <th class="r">세액공제 미적용 시 전세 유리 기준</th>
+                  <th class="r">월세 15% 세액공제 시 전세 유리 기준</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num"><strong>2.2% ~ 2.6%</strong></td>
+                  <td>청년·신혼 버팀목 정책대출</td>
+                  <td class="r num">전환율 2.7% 초과 시</td>
+                  <td class="r num">전환율 3.2% 초과 시</td>
+                </tr>
+                <tr>
+                  <td class="num"><strong>3.5% ~ 4.0%</strong></td>
+                  <td>시중은행 일반 전세대출</td>
+                  <td class="r num">전환율 3.8% 초과 시</td>
+                  <td class="r num">전환율 4.5% 초과 시</td>
+                </tr>
+                <tr>
+                  <td class="num"><strong>4.5% ~ 5.0%</strong></td>
+                  <td>고금리·신용보완 전세대출</td>
+                  <td class="r num">전환율 4.7% 초과 시</td>
+                  <td class="r num">전환율 5.4% 초과 시</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. 2026년 기준 월세 세액공제 vs 전세대출 원리금 소득공제 비교</h2>
+          <p>
+            연말정산에서 주거비 세제 혜택은 임차 형태에 따라 공제 방식이 완전히 다릅니다. 월세는 산출세액에서 직접 차감되는 <strong>세액공제</strong>인 반면, 전세대출(주택임차차입금) 원리금 상환액은 과세표준을 줄이는 <strong>소득공제</strong>로 작동합니다.
+          </p>
+          <ul>
+            <li><strong>월세 세액공제 (현행 확대 기준):</strong> 총급여 8,000만 원 이하(종합소득 7,000만 원 이하) 무주택 세대주가 국민주택규모(전용 85㎡ 이하) 또는 기준시가 4억 원 이하 주택(주거용 오피스텔·고시원 포함)에 거주하면서 지출한 월세에 대해 연간 <strong>1,000만 원 한도</strong>로 15%(총급여 5,500만 원 이하는 17%)를 세액공제합니다. 최대 환급액은 연 170만 원(지방소득세 포함 시 약 187만 원 효과)입니다.</li>
+            <li><strong>전세대출 원리금 상환액 소득공제:</strong> 무주택 세대주 근로자가 국민주택규모(85㎡) 이하 주택 임차용 대출의 원금과 이자를 상환하면 상환액의 40%(청약저축 공제와 합산 연 400만 원 한도)를 소득공제합니다. 만기일시상환 전세대출이라도 이자 상환액 자체가 공제 대상이 되며, 본인의 한계소득세율(15%~24%)을 곱한 금액만큼 절세 효과가 발생합니다.</li>
+            <li><strong>현금영수증 소득공제 대안:</strong> 소득이 8,000만 원을 초과해 월세 세액공제를 못 받는 근로자는 홈택스에서 '주택임차료 현금영수증'을 신청해 신용카드 등 사용금액 소득공제(30% 공제율)로 전환할 수 있습니다.</li>
+          </ul>
+
+          <h2>4. 숫자 외에 반드시 따져야 할 전세 보증금 리스크 체크리스트</h2>
+          <p>
+            계산기상 전세가 월 10만~15만 원 저렴하게 나오더라도, 보증금 미반환 사고가 한 번 발생하면 수년간의 이자 절감액이 순식간에 무의미해집니다. 특히 비아파트(빌라·다가구·오피스텔) 계약 시에는 다음 4가지를 비용과 함께 필수 검증해야 합니다.
+          </p>
+          <ol>
+            <li><strong>HUG 전세보증금 반환보증 가입 가능 여부:</strong> 주택 공시가격의 126%(공시가 × 140% × 90%) 이내에 전세보증금과 선순위 채권 합계가 들어오는지 계약서 작성 전에 반드시 확인하고, '보증보험 가입 불가 시 계약 무효 및 계약금 반환' 특약을 명시합니다.</li>
+            <li><strong>등기부등본 갑구·을구 및 국세·지방세 완납증명:</strong> 신탁등기, 가압류, 근저당 설정액을 확인하고 임대인의 미납 국세 열람 제도를 활용해 선순위 조세 채권 유무를 점검합니다.</li>
+            <li><strong>전입신고 + 확정일자 익일 효력 공백 방어:</strong> 대항력은 전입신고 다음 날 0시부터 발생하므로, 잔금일 당일 임대인이 근저당을 설정하지 못하도록 '잔금 지급 익일까지 등기 변동 금지' 특약을 넣어야 합니다.</li>
+            <li><strong>이사·복비(중개보수) 비교:</strong> 부동산 중개보수는 전세 보증금과 월세 환산보증금(보증금 + 월세×100)을 기준으로 요율이 달라집니다. 단기 거주(1~2년)라면 중개보수와 대출 인지세·보증료의 고정비 비중도 무시할 수 없습니다.</li>
+          </ol>
+
+          <h2>5. 자주 묻는 질문 (FAQ)</h2>
+          <div class="guide-faq">
+            <details open>
+              <summary>Q1. 월세 보증금을 높이고 월세를 낮추는 반전세는 언제 유리한가요?</summary>
+              <p>임대인이 제시하는 보증금 전환율(예: 보증금 1,000만 원 올릴 때 월세 5만 원 인하 = 연 6.0%)이 본인의 여윳돈 세후 예적금 금리(약 2.7%)나 대출금리(약 3.8%)보다 높다면 보증금을 늘리는 반전세가 경제적으로 유리합니다. 반대로 전환율이 3%대라면 여윳돈을 굴리며 월세를 내는 편이 나을 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>Q2. 전세대출을 100% 자기자본(대출 0원)으로 들어가면 전세가 항상 유리한가요?</summary>
+              <p>아닙니다. 대출 이자가 0원이더라도 자기자본 3억~5억 원이 전세에 묶이면서 포기하는 예적금·채권·배당 기회비용이 크게 발생합니다. 본 계산기에서 '전세대출 금액'을 0원으로 입력하고 '자기자본 기대수익률'을 본인 투자 기준에 맞춰 넣으면 정확한 손익을 확인할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>Q3. 청년 버팀목·신생아 특례 전세대출처럼 1~2%대 정책대출이 가능하면 어떻습니까?</summary>
+              <p>시중 전월세 전환율이 4.5~6.0% 수준인 상황에서 연 1.8~2.8% 정책 전세대출을 이용할 수 있다면, 보증보험 가입이 가능한 안전한 주택을 전제로 대부분 전세가 압도적으로 유리하게 계산됩니다.</p>
+            </details>
+            <details>
+              <summary>Q4. 월세 세액공제를 받으려면 집주인 동의가 필요한가요?</summary>
+              <p>집주인 동의는 전혀 필요하지 않습니다. 임대차계약서 사본, 주민등록등본, 월세 계좌이체 내역(이체확인증) 세 가지 서류만 갖추어 연말정산 또는 종합소득세 경정청구(5년 이내 소급 가능)로 신청할 수 있습니다.</p>
+            </details>
+            <details>
+              <summary>Q5. 법정 전월세 전환율 상한은 신규 계약에도 적용되나요?</summary>
+              <p>주택임대차보호법상 법정 전월세 전환율 상한(한국은행 기준금리 + 2.0%)은 기존 계약의 보증금을 월세로 전환하거나 갱신할 때 적용되며, 신규 임대차 계약에서는 시장 수급에 따라 자유롭게 형성됩니다.</p>
+            </details>
+          </div>
+
+          <div class="sources-box">
+            <h3>공식 출처 및 참고 자료</h3>
+            <ul>
+              <li>국세청 홈택스 월세 세액공제 및 주택임차차입금 소득공제 안내 (<a href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">hometax.go.kr</a>)</li>
+              <li>주택도시보증공사(HUG) 전세보증금반환보증 요율 안내 (<a href="https://www.khug.or.kr/" target="_blank" rel="noopener noreferrer">khug.or.kr</a>)</li>
+              <li>국가법령정보센터 주택임대차보호법 제7조의2 (<a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">law.go.kr</a>)</li>
+            </ul>
+          </div>
+
+          <div class="reviewer-box">
+            <strong>운영자 검수 및 편집 기준:</strong> 본 계산기는 전세대출 이자, 이자소득세(15.4%)를 차감한 세후 자기자본 기회비용, 전세보증금 반환보증보험료 및 2026년 기준 월세 세액공제(연 1,000만 원 한도, 15%·17%) 공식을 통합 반영해 QTI Lab 운영자가 직접 검수했습니다.
+          </div>
+
+          <div class="qti-disclaimer">
+            <strong>※ 면책고지:</strong> 본 계산기는 전세와 월세의 총주거비용 구조를 정량 비교하기 위한 참고 도구입니다. 실제 세액공제 환급액은 결정세액 범위 내에서 적용되며, 부동산 중개보수·관리비 차이·임대차 보증금 안전성 여부는 개별 계약 조건에 따라 직접 확인하시기 바랍니다.
+          </div>
+
+          <h2>6. 함께 비교하면 좋은 금융 계산기</h2>
+          <div class="related-grid">
+            <a class="related-card" href="./isa-vs-general.html">
+              <strong>ISA 계좌 vs 일반 주식계좌 세금 절세 비교 계산기</strong>
+              <span>월세 선택으로 확보한 여윳돈을 ISA에서 운용할 때의 절세 효과 계산</span>
+            </a>
+            <a class="related-card" href="./health-insurance-local.html">
+              <strong>건강보험 피부양자 탈락 vs 지역가입자 보험료 계산기</strong>
+              <span>전세보증금 30% 재산 반영 및 전세대출 부채 공제 효과 확인</span>
+            </a>
+            <a class="related-card" href="../guides/tax-saving-checklist-2026.html">
+              <strong>2026 직장인·퇴직자·개인투자자 필수 절세 체크리스트</strong>
+              <span>주거비 공제·ISA·IRP·연금저축 연간 세액공제 한도 총정리</span>
+            </a>
+            <a class="related-card" href="./unemployment-benefit.html">
+              <strong>2026 실업급여(구직급여) 수령액·지급기간 계산기</strong>
+              <span>이직·구직 기간 월 현금흐름과 주거비 부담 계획 점검</span>
+            </a>
+          </div>
+        </article>
+
+        <aside class="qti-sticky-rail">
+          <div class="qti-toc-card">
+            <div class="qti-toc-title">목차 (ON THIS PAGE)</div>
+            <nav class="qti-toc-list" id="qti-toc-list" aria-label="페이지 목차"></nav>
+          </div>
+          <div class="qti-toc-card">
+            <div class="qti-toc-title">QTI Lab 계산기 6종</div>
+            <div class="rail-list">
+              <a href="./ipo-deposit-margin.html">공모주 증거금·마통 이자 계산기</a>
+              <a href="./isa-vs-general.html">ISA vs 일반 주식계좌 절세 계산기</a>
+              <a href="./unemployment-benefit.html">2026 실업급여 수령액 계산기</a>
+              <a href="./health-insurance-local.html">건보 피부양자·지역가입자 계산기</a>
+              <a href="./jeonse-vs-wolse.html" class="is-current">전세대출 vs 월세 손익 비교기</a>
+              <a href="./g2b-bid-calculator.html">나라장터 복수예가·A값 계산기</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="qti-footer">
+    <div class="qti-in">
+      <div class="qti-ft-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 퀀트 &amp; 입찰 인텔리전스 랩 · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a></span>
+        <span>문의: <a href="mailto:lastima33@gmail.com">lastima33@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="qti-back-to-top" type="button" aria-label="맨 위로 이동">↑ 맨 위로</button>
+  <script defer src="../assets/js/qti-ui.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var PRESETS = {
+      apt35:    { jDep: 35000, jLoan: 25000, lRate: 3.8, iRate: 0.13, wDep: 5000, wRent: 120, opp: 3.2, tc: "0.15", months: 24 },
+      youth:    { jDep: 20000, jLoan: 16000, lRate: 2.4, iRate: 0.12, wDep: 2000, wRent: 75,  opp: 3.0, tc: "0.17", months: 24 },
+      semi:     { jDep: 50000, jLoan: 30000, lRate: 4.0, iRate: 0.13, wDep: 20000, wRent: 110, opp: 3.5, tc: "0",    months: 24 },
+      highrate: { jDep: 40000, jLoan: 30000, lRate: 4.8, iRate: 0.14, wDep: 5000, wRent: 135, opp: 5.0, tc: "0.15", months: 24 }
+    };
+
+    var els = {
+      jDep: document.getElementById("jw-j-dep"),
+      jLoan: document.getElementById("jw-j-loan"),
+      lRate: document.getElementById("jw-loan-rate"),
+      iRate: document.getElementById("jw-ins-rate"),
+      wDep: document.getElementById("jw-w-dep"),
+      wRent: document.getElementById("jw-w-rent"),
+      opp: document.getElementById("jw-opp-rate"),
+      tc: document.getElementById("jw-tax-credit"),
+      months: document.getElementById("jw-months")
+    };
+
+    function num(el, fb) { var v = parseFloat(el && el.value); return isFinite(v) ? v : fb; }
+    function won(v) { return Math.round(v).toLocaleString("ko-KR") + "원"; }
+    function signedWon(v) { var r = Math.round(v); return (r > 0 ? "+" : "") + r.toLocaleString("ko-KR") + "원"; }
+
+    function calculate() {
+      var jDep = Math.max(0, num(els.jDep, 35000)) * 10000;
+      var jLoan = Math.min(jDep, Math.max(0, num(els.jLoan, 25000)) * 10000);
+      var jEquity = Math.max(0, jDep - jLoan);
+      var lRate = Math.max(0, num(els.lRate, 3.8)) / 100;
+      var iRate = Math.max(0, num(els.iRate, 0.13)) / 100;
+
+      var wDep = Math.max(0, num(els.wDep, 5000)) * 10000;
+      var wRent = Math.max(0, num(els.wRent, 120)) * 10000;
+      var oppAfterTax = Math.max(0, num(els.opp, 3.2)) / 100 * (1 - 0.154);
+      var tcRate = Math.max(0, num(els.tc, 0.15));
+      var months = Math.max(1, Math.round(num(els.months, 24)));
+
+      // Monthly costs
+      var jMonthInt = (jLoan * lRate) / 12;
+      var jMonthOpp = (jEquity * oppAfterTax) / 12;
+      var jMonthIns = (jDep * iRate) / 12;
+      var jMonthTotal = jMonthInt + jMonthOpp + jMonthIns;
+
+      var annualRent = wRent * 12;
+      var annualCredit = Math.min(annualRent, 10000000) * tcRate;
+      var wMonthCredit = annualCredit / 12;
+      var wMonthOpp = (wDep * oppAfterTax) / 12;
+      var wMonthTotal = wRent + wMonthOpp - wMonthCredit;
+
+      var jPeriod = jMonthTotal * months;
+      var wPeriod = wMonthTotal * months;
+      var diffMonth = wMonthTotal - jMonthTotal; // positive => Jeonse cheaper
+      var diffPeriod = wPeriod - jPeriod;
+
+      var depGap = jDep - wDep;
+      var convRate = depGap > 0 ? ((annualRent / depGap) * 100) : 0;
+
+      // Breakeven monthly rent (approx ignoring credit cap discontinuity, solve iteratively)
+      var bepRent = Math.max(0, jMonthTotal - wMonthOpp + wMonthCredit);
+
+      document.getElementById("res-jw-winner-lbl").textContent = months + "개월 총주거비용 비교 결과 (기회비용·세액공제 반영)";
+      if (Math.abs(diffMonth) < 1000) {
+        document.getElementById("res-jw-winner").textContent = "전세·월세 비용 거의 동일";
+      } else if (diffMonth > 0) {
+        document.getElementById("res-jw-winner").textContent = "전세가 월 " + won(diffMonth) + " 유리";
+      } else {
+        document.getElementById("res-jw-winner").textContent = "월세가 월 " + won(Math.abs(diffMonth)) + " 유리";
+      }
+      document.getElementById("res-jw-sub").textContent =
+        months + "개월 누적 비용 차이 " + won(Math.abs(diffPeriod)) + " · 시장 전월세 전환율 " + convRate.toFixed(2) + "%";
+
+      document.getElementById("res-j-month").textContent = won(jMonthTotal);
+      document.getElementById("res-j-sub").textContent =
+        "이자 " + Math.round(jMonthInt / 10000) + "만 + 기회 " + Math.round(jMonthOpp / 10000) + "만 + 보증 " + Math.round(jMonthIns / 10000) + "만";
+
+      document.getElementById("res-w-month").textContent = won(wMonthTotal);
+      document.getElementById("res-w-sub").textContent =
+        "월세 " + Math.round(wRent / 10000) + "만 + 기회 " + Math.round(wMonthOpp / 10000) + "만 − 공제 " + Math.round(wMonthCredit / 10000) + "만";
+
+      document.getElementById("res-jw-conv").textContent = convRate > 0 ? convRate.toFixed(2) + "%" : "-";
+      document.getElementById("res-jw-bep").textContent = "손익분기 월세 약 " + Math.round(bepRent / 10000).toLocaleString("ko-KR") + "만원";
+
+      document.getElementById("res-jw-refund").textContent = won(annualCredit) + " / 년";
+
+      var maxBar = Math.max(1, jPeriod, wPeriod);
+      document.getElementById("lbl-m1").textContent = months;
+      document.getElementById("lbl-m2").textContent = months;
+      document.getElementById("tbl-months").textContent = months;
+      document.getElementById("bar-j-txt").textContent = won(jPeriod);
+      document.getElementById("bar-w-txt").textContent = won(wPeriod);
+      document.getElementById("bar-j").style.width = ((jPeriod / maxBar) * 100).toFixed(1) + "%";
+      document.getElementById("bar-w").style.width = ((wPeriod / maxBar) * 100).toFixed(1) + "%";
+
+      var banEl = document.getElementById("res-jw-banner");
+      if (diffMonth >= 0) {
+        banEl.className = "calc-status-banner";
+        banEl.textContent = "전세 실질비용이 " + months + "개월 기준 " + won(diffPeriod) + " 더 낮습니다. 계약 전 HUG 보증보험 가입 가능 여부와 등기부등본 근저당 비율을 반드시 확인하세요.";
+      } else {
+        banEl.className = "calc-status-banner is-warn";
+        banEl.textContent = "대출금리·기회비용·월세 세액공제를 모두 반영하면 월세가 " + months + "개월 기준 " + won(Math.abs(diffPeriod)) + " 더 유리하며 보증금 미반환 리스크도 낮습니다.";
+      }
+
+      var rows = [
+        ["전세대출 이자 / 월세 총액", won(jMonthInt * months), won(wRent * months), signedWon(jMonthInt * months - wRent * months)],
+        ["자기자본 세후 기회비용 (" + (oppAfterTax * 100).toFixed(2) + "%)", won(jMonthOpp * months), won(wMonthOpp * months), signedWon((jMonthOpp - wMonthOpp) * months)],
+        ["전세보증금 반환보증보험료", won(jMonthIns * months), "0원", signedWon(jMonthIns * months)],
+        ["월세 세액공제 환급 (차감)", "0원", "−" + won(wMonthCredit * months), signedWon(wMonthCredit * months)],
+        [months + "개월 총 실질 주거비용", won(jPeriod), won(wPeriod), signedWon(jPeriod - wPeriod)]
+      ];
+      document.getElementById("res-jw-table").innerHTML = rows.map(function (r, idx) {
+        return "<tr" + (idx === rows.length - 1 ? ' class="is-hl"' : "") + "><td><strong>" + r[0] + "</strong></td><td class=\"r num\">" + r[1] + "</td><td class=\"r num\">" + r[2] + "</td><td class=\"r num\">" + r[3] + "</td></tr>";
+      }).join("");
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        els.jDep.value = p.jDep;
+        els.jLoan.value = p.jLoan;
+        els.lRate.value = p.lRate;
+        els.iRate.value = p.iRate;
+        els.wDep.value = p.wDep;
+        els.wRent.value = p.wRent;
+        els.opp.value = p.opp;
+        els.tc.value = p.tc;
+        els.months.value = p.months;
+        calculate();
+      });
+    });
+
+    Object.keys(els).forEach(function (k) {
+      els[k].addEventListener("input", calculate);
+      els[k].addEventListener("change", calculate);
+    });
+    document.getElementById("btn-jw-calc").addEventListener("click", calculate);
+    document.getElementById("btn-jw-reset").addEventListener("click", function () {
+      document.querySelector("[data-preset='apt35']").click();
+    });
+    calculate();
+  })();
+  </script>
+</body>
+</html>
