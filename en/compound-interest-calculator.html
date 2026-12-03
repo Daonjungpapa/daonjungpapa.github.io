@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compound Interest &amp; Dividend Reinvestment (DRIP) Calculator (Inflation-Adjusted) | QTI Lab</title>
+  <meta name="description" content="Free compound interest and dividend reinvestment (DRIP) calculator with monthly contributions, compounding frequency, and inflation-adjusted real purchasing power. See your final balance and DRIP advantage in 3 seconds." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://qtilab.com/en/compound-interest-calculator.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="QTI Lab Financial Tools" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Compound Interest &amp; Dividend Reinvestment (DRIP) Calculator" />
+  <meta property="og:description" content="Calculate compound growth, DRIP dividend reinvestment advantage, annual passive income, and inflation-adjusted real return." />
+  <meta property="og:url" content="https://qtilab.com/en/compound-interest-calculator.html" />
+  <script>(function(){try{var t=localStorage.getItem("qti-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}}catch(_){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/tools.css" />
+  <style>
+    html[lang="en"] body { --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: -0.005em; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Compound Interest & Dividend Reinvestment (DRIP) Calculator",
+        "url": "https://qtilab.com/en/compound-interest-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "QTI Lab", "url": "https://qtilab.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does dividend reinvestment (DRIP) increase compound interest returns?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When DRIP is enabled, every cash dividend automatically buys additional shares or fractional shares of the underlying asset. Those newly purchased shares then generate their own dividends and capital appreciation in subsequent periods, creating a secondary compounding loop that substantially widens total portfolio value over 15 to 30 years."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between nominal balance and inflation-adjusted real value?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nominal balance is the raw dollar figure printed on your future brokerage statement, whereas inflation-adjusted real value discounts that balance back into today's purchasing power using the annual inflation rate. At 2.5% annual inflation, $1,000,000 received 20 years from now has the purchasing power of roughly $610,271 in today's dollars."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much difference does monthly versus annual compounding make?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "More frequent compounding earns interest on interest sooner, increasing the effective annual yield (APY). For an 8% nominal rate, annual compounding yields 8.00%, quarterly yields 8.24%, and monthly compounding yields 8.30%—an extra 0.30 percentage points per year that compounds meaningfully over multi-decade horizons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do reinvested dividends still count as taxable income in a standard brokerage account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. In a taxable US brokerage account, dividends reinvested through a DRIP are still reported on Form 1099-DIV and taxed in the year they are paid (at qualified or ordinary income rates), even though you did not withdraw cash. Inside tax-advantaged accounts such as a Roth IRA or 401(k), reinvested dividends compound without annual tax drag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Rule of 72 relate to compound interest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Rule of 72 is a quick mental math benchmark that estimates how many years it takes an investment to double: divide 72 by your annual total return percentage. At a 9% total annual return, a lump sum doubles roughly every 8 years; at 6% real return after inflation, purchasing power doubles roughly every 12 years."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6939017300505908" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SCVZHNK8C"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2SCVZHNK8C');</script>
+</head>
+<body>
+  <div id="qti-reading-progress" aria-hidden="true"></div>
+
+  <header class="qti-gnb">
+    <div class="qti-in">
+      <a class="qti-logo" href="../" aria-label="QTI Lab Home">
+        <span class="qti-logo-mark" aria-hidden="true"></span>
+        <span>QTI Lab</span>
+      </a>
+      <nav class="qti-nav" aria-label="Primary Navigation">
+        <a href="./compound-interest-calculator.html" class="is-active" aria-current="page">Compound &amp; DRIP</a>
+        <a href="./salary-to-hourly-calculator.html">Salary to Hourly</a>
+        <a href="../#tools">KR Tools (한국어)</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <span class="qti-gnb-sp"></span>
+      <button type="button" class="qti-icon-btn" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      <button type="button" class="qti-icon-btn qti-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="qti-mobile-drawer" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+  <nav class="qti-drawer" id="qti-mobile-drawer" aria-label="Mobile Navigation" hidden>
+    <a href="./compound-interest-calculator.html" class="is-active">Compound Interest &amp; DRIP Calculator</a>
+    <a href="./salary-to-hourly-calculator.html">Salary to Hourly &amp; Take-Home Calculator</a>
+    <a href="../">QTI Lab Hub (Korean Tools)</a>
+    <a href="../about.html">About QTI Lab</a>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms &amp; Disclaimer</a>
+  </nav>
+
+  <section class="shorts-hero">
+    <div class="qti-in shorts-wrap">
+      <nav class="shorts-crumb" aria-label="Breadcrumb">
+        <a href="../">Home</a><span>/</span><span>Global Tools (EN)</span><span>/</span><span>Compound Interest &amp; DRIP</span>
+      </nav>
+      <h1>Compound Interest &amp; DRIP Calculator</h1>
+      <p class="shorts-hero-sub">Instant nominal balance, inflation-adjusted real purchasing power, and dividend reinvestment (DRIP) advantage</p>
+    </div>
+  </section>
+
+  <main class="qti-sec" style="padding-top:6px;">
+    <div class="qti-in shorts-wrap">
+      <section class="calc-shell is-shorts" aria-label="Compound Interest and Dividend Reinvestment Calculator">
+        <div class="calc-preset-bar">
+          <span class="calc-preset-lbl">Quick Presets</span>
+          <button type="button" class="calc-preset-btn is-active" data-preset="sp500">Index Core ($10k + $500/mo · 20yr)</button>
+          <button type="button" class="calc-preset-btn" data-preset="drip">Dividend DRIP ($50k + $1k/mo · 3.5% yield)</button>
+          <button type="button" class="calc-preset-btn" data-preset="fire">FIRE Sprint ($100k + $2.5k/mo · 15yr)</button>
+          <button type="button" class="calc-preset-btn" data-preset="starter">Long Horizon ($2k + $300/mo · 30yr)</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="calc-field">
+              <label for="ci-initial">Initial Investment <span class="hint">Starting principal</span></label>
+              <div class="calc-input-row">
+                <input id="ci-initial" type="number" min="0" max="50000000" step="1000" value="10000" />
+                <span class="calc-unit">USD</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="ci-monthly">Monthly Contribution <span class="hint">Recurring deposit</span></label>
+              <div class="calc-input-row">
+                <input id="ci-monthly" type="number" min="0" max="500000" step="50" value="500" />
+                <span class="calc-unit">USD/mo</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="ci-years">Time Horizon <span class="hint">1 to 50 years</span></label>
+              <div class="calc-input-row">
+                <input id="ci-years" type="number" min="1" max="50" step="1" value="20" />
+                <span class="calc-unit">yrs</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="ci-growth">Annual Price Growth <span class="hint">Excl. dividends</span></label>
+              <div class="calc-input-row">
+                <input id="ci-growth" type="number" min="0" max="25" step="0.5" value="6.5" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="ci-div">Annual Dividend Yield <span class="hint">e.g. 1.5%–4.0%</span></label>
+              <div class="calc-input-row">
+                <input id="ci-div" type="number" min="0" max="15" step="0.1" value="1.5" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="ci-inflation">Annual Inflation Rate <span class="hint">Real return basis</span></label>
+              <div class="calc-input-row">
+                <input id="ci-inflation" type="number" min="0" max="12" step="0.1" value="2.5" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="ci-drip">Dividend Mode (DRIP)</label>
+              <div class="calc-input-row">
+                <select id="ci-drip">
+                  <option value="on">Reinvest Dividends (DRIP On)</option>
+                  <option value="off">Take Cash Payout (DRIP Off)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="ci-freq">Compounding Frequency</label>
+              <div class="calc-input-row">
+                <select id="ci-freq">
+                  <option value="12">Monthly (12/yr)</option>
+                  <option value="4">Quarterly (4/yr)</option>
+                  <option value="1">Annually (1/yr)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-actions">
+              <button type="button" id="btn-ci-calc" class="qti-btn qti-btn-primary">Calculate Growth</button>
+              <button type="button" id="btn-ci-reset" class="qti-btn qti-btn-ghost">Reset Defaults</button>
+            </div>
+          </div>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-highlight">
+              <div class="calc-highlight-lbl">Projected Nominal Portfolio Value (Final Year)</div>
+              <div class="calc-highlight-val" id="res-ci-nominal">$343,807</div>
+              <div class="calc-highlight-sub" id="res-ci-real">Inflation-Adjusted Real Value: $209,815 (in today's purchasing power at 2.5% inflation)</div>
+            </div>
+
+            <div class="calc-kpi-grid">
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">Total Principal Contributed</div>
+                <div class="calc-kpi-val" id="res-ci-contrib">$130,000</div>
+                <div class="calc-kpi-sub" id="res-ci-contrib-sub">Initial $10,000 + $120,000 deposits</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">Total Compound Growth</div>
+                <div class="calc-kpi-val is-pos" id="res-ci-gain">$213,807</div>
+                <div class="calc-kpi-sub" id="res-ci-gain-sub">62.2% of final balance is growth</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">Final-Year Annual Dividends</div>
+                <div class="calc-kpi-val is-pos" id="res-ci-div-yr">$4,985/yr</div>
+                <div class="calc-kpi-sub" id="res-ci-div-mo">Approx. $415/month passive cash flow</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">DRIP Reinvestment Advantage</div>
+                <div class="calc-kpi-val is-pos" id="res-ci-drip-diff">+$23,410</div>
+                <div class="calc-kpi-sub" id="res-ci-drip-sub">Extra wealth vs taking cash payouts</div>
+              </div>
+            </div>
+
+            <div class="calc-bar-box">
+              <div class="calc-bar-row">
+                <div class="calc-bar-head"><span>Total Contributions (Your Money)</span><strong class="num" id="bar-ci-p-txt">37.8%</strong></div>
+                <div class="calc-bar-track"><div class="calc-bar-fill is-alt" id="bar-ci-p" style="width:37.8%"></div></div>
+              </div>
+              <div class="calc-bar-row">
+                <div class="calc-bar-head"><span>Compound Growth &amp; Reinvested Dividends</span><strong class="num" id="bar-ci-g-txt">62.2%</strong></div>
+                <div class="calc-bar-track"><div class="calc-bar-fill" id="bar-ci-g" style="width:62.2%"></div></div>
+              </div>
+            </div>
+
+            <div class="calc-status-banner" id="res-ci-note">
+              At an 8.0% nominal total rate (5.37% real after inflation), your balance doubles every ~9.0 years (Rule of 72) and grows to 2.64x your total contributions.
+            </div>
+          </div>
+        </div>
+
+        <details class="qti-fold" style="margin-top:12px;">
+          <summary><span class="fold-title"><span class="fold-arrow">▸</span> View Year-by-Year Compounding &amp; Real Value Schedule</span><span class="fold-hint">Live table</span></summary>
+          <div class="qti-fold-body" style="padding-top:12px;">
+            <div class="calc-breakdown-wrap">
+              <table class="calc-breakdown-table">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th class="r">Total Contributed</th>
+                    <th class="r">Annual Dividends</th>
+                    <th class="r">Nominal Balance</th>
+                    <th class="r">Real Value (Today's $)</th>
+                  </tr>
+                </thead>
+                <tbody id="res-ci-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <div class="qti-fold-stack">
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> Compound Interest &amp; DRIP Formulas, Real Return &amp; Practical Guide</span>
+            <span class="fold-hint">Formulas · Inflation table · Tax notes</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>1. The Mathematics of Compound Interest and Dividend Reinvestment (DRIP)</h2>
+            <p>
+              Compound interest is the mechanism by which investment returns generate their own subsequent returns. Unlike simple interest—which pays a flat percentage solely on the original principal—compounding folds each period's capital appreciation and reinvested dividends back into the working base. When paired with consistent monthly contributions, compounding shifts the primary driver of wealth accumulation from personal savings in the early years to exponential portfolio growth in the second and third decades.
+            </p>
+            <p>
+              Separating <strong>annual price growth</strong> from <strong>annual dividend yield</strong> is essential for equity and ETF modeling because investors can choose either to automatically reinvest distributions through a <strong>Dividend Reinvestment Plan (DRIP)</strong> or to take dividends in cash. When DRIP is switched on, total nominal return combines price appreciation and dividend yield, compounding inside the portfolio. When DRIP is switched off, only price appreciation compounds on the invested capital while dividends are paid out into a separate cash ledger without earning equity returns.
+            </p>
+            <div class="formula-box">
+              1) Periodic Lump-Sum Growth: FV_principal = P × (1 + r / n)^(n × t)<br />
+              2) Recurring Contribution Series: FV_contrib = PMT × [((1 + r / n)^(n × t) − 1) / (r / n)]<br />
+              3) DRIP Effective Nominal Rate: r_drip = r_price + y_dividend (vs r_cash = r_price + uncompounded cash dividends)<br />
+              4) Fisher Real Return Rate: r_real = (1 + r_nominal) / (1 + i_inflation) − 1<br />
+              5) Inflation-Adjusted Real Value: Real_FV = Nominal_FV / (1 + i_inflation)^t
+            </div>
+
+            <h2>2. Nominal Dollars vs. Inflation-Adjusted Real Purchasing Power</h2>
+            <p>
+              One of the most common planning mistakes in long-horizon retirement projections is evaluating a future dollar balance in nominal terms alone. Seeing a projected portfolio of $1,000,000 twenty-five years from now feels impressive until inflation is factored in. Even a moderate 2.5% annual inflation rate erodes purchasing power steadily every year, meaning goods and services that cost $100 today would cost roughly $185 in twenty-five years.
+            </p>
+            <p>
+              To keep financial projections grounded in today's lifestyle costs, this calculator always pairs the nominal headline balance with its <strong>inflation-adjusted real value</strong>. The benchmark table below illustrates how long-term inflation discounts $100,000 of future nominal wealth across different inflation environments and holding periods.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Horizon</th>
+                    <th>2.0% Inflation (Low)</th>
+                    <th>2.5% Inflation (Baseline)</th>
+                    <th>3.5% Inflation (Elevated)</th>
+                    <th>Key Takeaway</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num"><strong>10 Years</strong></td>
+                    <td class="num">$82,035</td>
+                    <td class="num">$78,120</td>
+                    <td class="num">$70,892</td>
+                    <td>Inflation trims ~22% of real value at 2.5%</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>20 Years</strong></td>
+                    <td class="num">$67,297</td>
+                    <td class="num">$61,027</td>
+                    <td class="num">$50,257</td>
+                    <td>Half of nominal purchasing power lost at 3.5%</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>30 Years</strong></td>
+                    <td class="num">$55,207</td>
+                    <td class="num">$47,674</td>
+                    <td class="num">$35,628</td>
+                    <td>Real return planning is mandatory for retirement</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>40 Years</strong></td>
+                    <td class="num">$45,289</td>
+                    <td class="num">$37,243</td>
+                    <td class="num">$25,257</td>
+                    <td>Every 1% inflation gap reshapes long-term targets</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>3. How DRIP Accelerates Share Accumulation and Passive Income</h2>
+            <p>
+              In dividend-paying stocks and broad market index ETFs, historical total return comes from two engines: share price appreciation and reinvested cash distributions. Consider a $50,000 portfolio with $1,000 monthly contributions earning 5.0% annual price growth and a 3.5% dividend yield over 20 years. If the investor withdraws every dividend as cash, total nominal wealth (portfolio plus accumulated cash dividends) lags substantially behind an identical portfolio with DRIP enabled.
+            </p>
+            <ul>
+              <li><strong>Snowballing Share Count:</strong> Automatic dividend reinvestment buys fractional shares every quarter or month without requiring manual trades or commission outlays at modern brokerages. During market pullbacks, fixed dividend dollars automatically buy more shares at lower prices, improving long-term cost basis.</li>
+              <li><strong>Yield on Cost Expansion:</strong> Even if the percentage dividend yield stays constant at 3.5%, reinvesting dividends steadily expands the share base while corporate earnings growth lifts per-share payouts. After 20 years, annual passive dividends can exceed a large fraction of the original annual contribution budget.</li>
+              <li><strong>Tax-Advantaged vs. Taxable Account Drag:</strong> In a standard taxable brokerage account, US investors generally owe federal tax on dividends in the year received—even when reinvested via DRIP—which slightly reduces net compounding velocity compared with a Roth IRA, Traditional IRA, or 401(k). Modeling net after-tax yield (for example, reducing a 3.5% yield to ~2.98% to approximate a 15% qualified dividend tax) provides a conservative taxable-account estimate.</li>
+            </ul>
+
+            <h2>4. Compounding Frequency, Sequence of Contributions &amp; Rule of 72</h2>
+            <p>
+              Investors frequently ask whether daily, monthly, quarterly, or annual compounding materially alters long-term results. Mathematically, increasing compounding frequency raises the Effective Annual Rate (APY) according to <code>(1 + r / n)^n − 1</code>. The jump from annual to monthly compounding adds roughly 0.30% per year at an 8% nominal rate, while moving from monthly to daily adds only about 0.03% per year. Far larger differences come from <strong>starting early</strong>, keeping investment expense ratios low, and automating monthly contributions regardless of short-term headlines.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nominal Rate (r)</th>
+                    <th>Annual (n=1) APY</th>
+                    <th>Quarterly (n=4) APY</th>
+                    <th>Monthly (n=12) APY</th>
+                    <th>Rule of 72 Doubling</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num"><strong>5.0%</strong></td>
+                    <td class="num">5.00%</td>
+                    <td class="num">5.09%</td>
+                    <td class="num">5.12%</td>
+                    <td class="num">~14.4 years</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>7.0%</strong></td>
+                    <td class="num">7.00%</td>
+                    <td class="num">7.19%</td>
+                    <td class="num">7.23%</td>
+                    <td class="num">~10.3 years</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>8.0%</strong></td>
+                    <td class="num">8.00%</td>
+                    <td class="num">8.24%</td>
+                    <td class="num">8.30%</td>
+                    <td class="num">~9.0 years</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>10.0%</strong></td>
+                    <td class="num">10.00%</td>
+                    <td class="num">10.38%</td>
+                    <td class="num">10.47%</td>
+                    <td class="num">~7.2 years</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ol>
+              <li><strong>Start-Date Sensitivity:</strong> Adding 5 extra years at the end of a 25-year compounding schedule often generates more total dollar growth than the entire first 15 years combined because compounding operates on the peak portfolio balance.</li>
+              <li><strong>Fee Drag Awareness:</strong> A 0.75% annual fund fee acts directly like a permanent reduction in your compound rate. On a $500/month contribution over 30 years, reducing annual expenses from 0.80% to 0.05% preserves tens of thousands of dollars in terminal real value.</li>
+              <li><strong>Stress-Testing Volatility:</strong> Real equity markets do not rise in a straight line. Running this calculator with conservative baseline rates (such as 5%–7% nominal or 3%–5% real) helps build a resilient savings plan that does not rely on peak-cycle assumptions.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> Frequently Asked Questions (FAQ)</span>
+            <span class="fold-hint">5 key questions</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>5. Frequently Asked Questions</h2>
+            <div class="guide-faq">
+              <details open>
+                <summary>Q1. What annual return rate should I enter for realistic long-term planning?</summary>
+                <p>Historical broad US equity market returns have averaged roughly 9%–10% nominally (around 6.5%–7% after inflation) over multi-decade spans, while balanced stock-and-bond portfolios have historically averaged 6%–8% nominally. Entering a conservative rate such as 6%–8% nominal alongside a 2.5%–3.0% inflation assumption gives a grounded planning range.</p>
+              </details>
+              <details>
+                <summary>Q2. Does this calculator assume monthly contributions happen at the start or end of each period?</summary>
+                <p>This calculator models end-of-month recurring contributions (ordinary annuity convention), which is slightly more conservative than beginning-of-month deposits and aligns with standard payroll investment schedules where contributions settle after each paycheck.</p>
+              </details>
+              <details>
+                <summary>Q3. How is the DRIP Advantage metric calculated?</summary>
+                <p>The calculator runs two parallel simulations over your chosen horizon: one with dividends automatically reinvested into the compounding portfolio (DRIP On), and a second where dividends are paid out into a non-compounding cash bucket while only price growth compounds on invested capital (DRIP Off). The difference between the two total wealth figures is your DRIP Advantage.</p>
+              </details>
+              <details>
+                <summary>Q4. Can I use this tool for High-Yield Savings Accounts (HYSA) or CDs?</summary>
+                <p>Yes. Simply set Annual Dividend Yield to 0%, enter your HYSA or CD interest rate in the Annual Price Growth field, select Monthly compounding (standard for US savings accounts), and enter your monthly savings deposit to view both nominal and inflation-adjusted balances.</p>
+              </details>
+              <details>
+                <summary>Q5. Why does my real purchasing power look much lower than the nominal ending balance?</summary>
+                <p>Because inflation compounds right alongside your investments. Over 20 to 30 years, 2.5%–3.0% annual inflation cuts the purchasing power of each future dollar by 40% to 55%. Planning around the inflation-adjusted real value ensures your retirement withdrawal target reflects today's actual living expenses.</p>
+              </details>
+            </div>
+          </div>
+        </details>
+
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> Official Sources, Methodology &amp; Disclaimer</span>
+            <span class="fold-hint">2026 verified · SEC &amp; IRS references</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <div class="qti-meta-strip">
+              <span class="qti-meta-pill">Standard Financial Math</span>
+              <span><strong>Reviewed by:</strong> QTI Lab Quantitative Team</span>
+              <span><strong>Updated:</strong> 2026-12-04</span>
+              <span><strong>Privacy:</strong> 100% client-side computation</span>
+            </div>
+
+            <div class="sources-box">
+              <h3>Authoritative Reference Sources</h3>
+              <ul>
+                <li>U.S. Securities and Exchange Commission (SEC) — Investor.gov Compound Interest &amp; DRIP Education (<a href="https://www.investor.gov/" target="_blank" rel="noopener noreferrer">investor.gov</a>)</li>
+                <li>Internal Revenue Service (IRS) — Publication 550, Investment Income and Expenses (<a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">irs.gov</a>)</li>
+                <li>Federal Reserve Bank of St. Louis (FRED) — Consumer Price Index (CPI-U) Historical Inflation Data (<a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener noreferrer">fred.stlouisfed.org</a>)</li>
+              </ul>
+            </div>
+
+            <div class="reviewer-box">
+              <strong>Editorial &amp; Verification Standard:</strong> All compounding formulas, periodic contribution series, DRIP reinvestment comparisons, and Fisher real-value discounting logic in this tool were verified against standard textbook and SEC Investor.gov financial mathematics. No user input leaves your browser.
+            </div>
+
+            <div class="qti-disclaimer">
+              <strong>Disclaimer:</strong> This calculator is provided solely for educational and quantitative illustration purposes and does not constitute personalized investment, tax, or legal advice. Actual market returns fluctuate year to year, and real-world balances are affected by taxes, brokerage fees, fund expense ratios, and dividend policy changes.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <section class="qti-card qti-prose" style="max-width:100%;padding:18px 20px;">
+        <h2>6. Related Financial Calculators</h2>
+        <div class="related-grid">
+          <a class="related-card" href="./salary-to-hourly-calculator.html">
+            <strong>Annual Salary to Hourly &amp; Biweekly Take-Home Calculator</strong>
+            <span>Convert salary to hourly rate (or reverse) with 2026 US Federal &amp; FICA estimates</span>
+          </a>
+          <a class="related-card" href="../tools/us-dividend-tax.html">
+            <strong>US Stock Dividend Tax Calculator (Korean / KRW)</strong>
+            <span>15% US-Korea treaty withholding &amp; KRW 20M comprehensive tax threshold analyzer</span>
+          </a>
+          <a class="related-card" href="../tools/isa-vs-general.html">
+            <strong>ISA vs. Standard Brokerage Tax Savings Calculator (KR)</strong>
+            <span>Compare tax-free allowances, loss netting, and 9.9% separate taxation</span>
+          </a>
+          <a class="related-card" href="../">
+            <strong>QTI Lab Full Calculator Hub (12 Tools)</strong>
+            <span>Explore all Korean and English financial, tax, and procurement calculators</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="qti-footer">
+    <div class="qti-in">
+      <div class="qti-ft-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 QTI Lab (Quant &amp; Tender Intelligence Lab) · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></span>
+        <span>Contact: <a href="mailto:lastima33@gmail.com">lastima33@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="qti-back-to-top" type="button" aria-label="Back to top">↑ Top</button>
+  <script defer src="../assets/js/qti-ui.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var PRESETS = {
+      sp500:   { initial: 10000,  monthly: 500,  years: 20, growth: 6.5, div: 1.5, inflation: 2.5, drip: "on", freq: "12" },
+      drip:    { initial: 50000,  monthly: 1000, years: 20, growth: 5.0, div: 3.5, inflation: 2.5, drip: "on", freq: "4"  },
+      fire:    { initial: 100000, monthly: 2500, years: 15, growth: 6.0, div: 2.0, inflation: 2.5, drip: "on", freq: "12" },
+      starter: { initial: 2000,   monthly: 300,  years: 30, growth: 6.5, div: 1.8, inflation: 2.5, drip: "on", freq: "12" }
+    };
+
+    var els = {
+      initial: document.getElementById("ci-initial"),
+      monthly: document.getElementById("ci-monthly"),
+      years: document.getElementById("ci-years"),
+      growth: document.getElementById("ci-growth"),
+      div: document.getElementById("ci-div"),
+      inflation: document.getElementById("ci-inflation"),
+      drip: document.getElementById("ci-drip"),
+      freq: document.getElementById("ci-freq")
+    };
+
+    function num(el, fb) { var v = parseFloat(el && el.value); return isFinite(v) ? v : fb; }
+    function usd(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+
+    function simulate(initial, monthly, years, growthRate, divRate, inflRate, dripOn, freq) {
+      var bal = initial;
+      var cashDiv = 0;
+      var contrib = initial;
+      var schedule = [];
+
+      // Effective monthly growth & dividend rates aligned to selected compounding frequency
+      var mGrowth = Math.pow(1 + growthRate / freq, freq / 12) - 1;
+      var mDiv = Math.pow(1 + divRate / freq, freq / 12) - 1;
+      var mTotal = Math.pow(1 + (growthRate + divRate) / freq, freq / 12) - 1;
+
+      for (var y = 1; y <= years; y++) {
+        var yearDiv = 0;
+        for (var m = 1; m <= 12; m++) {
+          var divThisMonth = bal * mDiv;
+          yearDiv += divThisMonth;
+          if (dripOn) {
+            bal = bal * (1 + mTotal) + monthly;
+          } else {
+            bal = bal * (1 + mGrowth) + monthly;
+            cashDiv += divThisMonth;
+          }
+          contrib += monthly;
+        }
+        var nominalTotal = bal + cashDiv;
+        var realTotal = nominalTotal / Math.pow(1 + inflRate, y);
+        schedule.push({
+          year: y,
+          contrib: contrib,
+          yearDiv: yearDiv,
+          nominal: nominalTotal,
+          real: realTotal,
+          investedBal: bal,
+          cashDiv: cashDiv
+        });
+      }
+      return schedule;
+    }
+
+    function calculate() {
+      var initial = Math.max(0, num(els.initial, 10000));
+      var monthly = Math.max(0, num(els.monthly, 500));
+      var years = Math.min(50, Math.max(1, Math.round(num(els.years, 20))));
+      var growthRate = Math.max(0, num(els.growth, 6.5)) / 100;
+      var divRate = Math.max(0, num(els.div, 1.5)) / 100;
+      var inflRate = Math.max(0, num(els.inflation, 2.5)) / 100;
+      var dripOn = els.drip.value === "on";
+      var freq = Math.max(1, parseInt(els.freq.value, 10) || 12);
+
+      var schedMain = simulate(initial, monthly, years, growthRate, divRate, inflRate, dripOn, freq);
+      var schedDripOn = dripOn ? schedMain : simulate(initial, monthly, years, growthRate, divRate, inflRate, true, freq);
+      var schedDripOff = !dripOn ? schedMain : simulate(initial, monthly, years, growthRate, divRate, inflRate, false, freq);
+
+      var last = schedMain[schedMain.length - 1];
+      var dripDiff = Math.max(0, schedDripOn[years - 1].nominal - schedDripOff[years - 1].nominal);
+
+      var totalGain = Math.max(0, last.nominal - last.contrib);
+      var contribPct = last.nominal > 0 ? (last.contrib / last.nominal) * 100 : 100;
+      var gainPct = Math.max(0, 100 - contribPct);
+      var totalRate = dripOn ? (growthRate + divRate) : growthRate;
+      var realRate = ((1 + totalRate) / (1 + inflRate) - 1) * 100;
+      var rule72 = totalRate > 0 ? (72 / (totalRate * 100)) : 0;
+      var mult = last.contrib > 0 ? (last.nominal / last.contrib) : 1;
+
+      document.getElementById("res-ci-nominal").textContent = usd(last.nominal);
+      document.getElementById("res-ci-real").textContent =
+        "Inflation-Adjusted Real Value: " + usd(last.real) + " (in today's dollars at " + (inflRate * 100).toFixed(1) + "% inflation)";
+
+      document.getElementById("res-ci-contrib").textContent = usd(last.contrib);
+      document.getElementById("res-ci-contrib-sub").textContent = "Initial " + usd(initial) + " + " + usd(monthly * 12 * years) + " deposits";
+
+      document.getElementById("res-ci-gain").textContent = usd(totalGain);
+      document.getElementById("res-ci-gain-sub").textContent = gainPct.toFixed(1) + "% of ending balance is compound growth";
+
+      document.getElementById("res-ci-div-yr").textContent = usd(last.yearDiv) + "/yr";
+      document.getElementById("res-ci-div-mo").textContent = "Approx. " + usd(last.yearDiv / 12) + "/mo in Year " + years;
+
+      document.getElementById("res-ci-drip-diff").textContent = "+" + usd(dripDiff);
+      document.getElementById("res-ci-drip-sub").textContent =
+        dripOn ? "Bonus wealth earned by reinvesting dividends" : "Extra wealth you would gain by turning DRIP On";
+
+      document.getElementById("bar-ci-p-txt").textContent = contribPct.toFixed(1) + "%";
+      document.getElementById("bar-ci-g-txt").textContent = gainPct.toFixed(1) + "%";
+      document.getElementById("bar-ci-p").style.width = contribPct.toFixed(1) + "%";
+      document.getElementById("bar-ci-g").style.width = gainPct.toFixed(1) + "%";
+
+      var noteEl = document.getElementById("res-ci-note");
+      noteEl.className = dripOn ? "calc-status-banner" : "calc-status-banner is-warn";
+      noteEl.textContent =
+        (dripOn ? "DRIP On: " : "DRIP Off (Cash Payout): ") +
+        "At " + (totalRate * 100).toFixed(1) + "% nominal (" + realRate.toFixed(2) + "% real), investments double roughly every " +
+        (rule72 > 0 ? rule72.toFixed(1) + " yrs" : "N/A") + " and finish at " + mult.toFixed(2) + "x your total contributions.";
+
+      var rows = schedMain.filter(function (s, idx) {
+        return years <= 15 || s.year === 1 || s.year % 5 === 0 || idx === schedMain.length - 1;
+      });
+      document.getElementById("res-ci-table").innerHTML = rows.map(function (s, idx) {
+        var hl = idx === rows.length - 1 ? ' class="is-hl"' : "";
+        return "<tr" + hl + "><td>Year " + s.year + "</td><td class=\"r num\">" + usd(s.contrib) + "</td><td class=\"r num\">" + usd(s.yearDiv) + "</td><td class=\"r num\">" + usd(s.nominal) + "</td><td class=\"r num\">" + usd(s.real) + "</td></tr>";
+      }).join("");
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        els.initial.value = p.initial;
+        els.monthly.value = p.monthly;
+        els.years.value = p.years;
+        els.growth.value = p.growth;
+        els.div.value = p.div;
+        els.inflation.value = p.inflation;
+        els.drip.value = p.drip;
+        els.freq.value = p.freq;
+        calculate();
+      });
+    });
+
+    Object.keys(els).forEach(function (k) {
+      els[k].addEventListener("input", calculate);
+      els[k].addEventListener("change", calculate);
+    });
+    document.getElementById("btn-ci-calc").addEventListener("click", calculate);
+    document.getElementById("btn-ci-reset").addEventListener("click", function () {
+      document.querySelector("[data-preset='sp500']").click();
+    });
+    calculate();
+  })();
+  </script>
+</body>
+</html>

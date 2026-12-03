@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annual Salary to Hourly &amp; Biweekly Take-Home Pay Calculator (2026 US) | QTI Lab</title>
+  <meta name="description" content="Convert annual salary to hourly wage and biweekly take-home pay (or reverse hourly to annual salary) using 2026 US federal tax brackets, FICA (Social Security &amp; Medicare), 401(k), and state tax estimates." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://qtilab.com/en/salary-to-hourly-calculator.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="QTI Lab Financial Tools" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Annual Salary to Hourly &amp; Biweekly Take-Home Pay Calculator (2026)" />
+  <meta property="og:description" content="Instant salary-to-hourly and reverse hourly-to-salary converter with 2026 US federal income tax, FICA, and biweekly net paycheck estimates." />
+  <meta property="og:url" content="https://qtilab.com/en/salary-to-hourly-calculator.html" />
+  <script>(function(){try{var t=localStorage.getItem("qti-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.dataset.theme="dark";}}catch(_){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/tools.css" />
+  <style>
+    html[lang="en"] body { --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: -0.005em; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Annual Salary to Hourly & Biweekly Take-Home Pay Calculator (2026 US)",
+        "url": "https://qtilab.com/en/salary-to-hourly-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "QTI Lab", "url": "https://qtilab.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you convert an annual salary to an hourly rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide your annual gross salary by your total annual paid hours. For a standard full-time US schedule of 40 hours per week across 52 weeks (2,080 hours per year), a $75,000 annual salary equals $36.06 per hour before taxes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between biweekly and semi-monthly paychecks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Biweekly payroll issues a paycheck every two weeks, resulting in 26 paychecks per year (and two months each year with three paychecks). Semi-monthly payroll pays twice per month on fixed dates such as the 1st and 15th, resulting in 24 paychecks per year, so each semi-monthly paycheck is 8.33% larger than a biweekly check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the 2026 FICA tax rates and Social Security wage base?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For W-2 employees in 2026, FICA taxes consist of 6.2% Social Security tax on gross wages up to the $184,500 wage base cap plus 1.45% Medicare tax on all wages. High earners also pay a 0.9% Additional Medicare Tax on wages exceeding $200,000 (Single) or $250,000 (Married Filing Jointly)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a pre-tax 401(k) contribution change my biweekly take-home pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Traditional pre-tax 401(k) contributions reduce your taxable wages for federal (and most state) income taxes, meaning every $100 contributed lowers your net paycheck by less than $100—typically $73 to $88 depending on your marginal bracket. Note that 401(k) deferrals remain subject to FICA taxes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much is $35 an hour as an annual salary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At 40 hours per week and 52 paid weeks per year (2,080 hours), $35.00 per hour equals $72,800 per year in gross salary. After 2026 federal income tax, FICA, and a 4.5% estimated state tax for a Single filer, estimated biweekly net take-home pay is roughly $2,050 to $2,150 depending on pre-tax 401(k) elections."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6939017300505908" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2SCVZHNK8C"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2SCVZHNK8C');</script>
+</head>
+<body>
+  <div id="qti-reading-progress" aria-hidden="true"></div>
+
+  <header class="qti-gnb">
+    <div class="qti-in">
+      <a class="qti-logo" href="../" aria-label="QTI Lab Home">
+        <span class="qti-logo-mark" aria-hidden="true"></span>
+        <span>QTI Lab</span>
+      </a>
+      <nav class="qti-nav" aria-label="Primary Navigation">
+        <a href="./compound-interest-calculator.html">Compound &amp; DRIP</a>
+        <a href="./salary-to-hourly-calculator.html" class="is-active" aria-current="page">Salary to Hourly</a>
+        <a href="../#tools">KR Tools (한국어)</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <span class="qti-gnb-sp"></span>
+      <button type="button" class="qti-icon-btn" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      <button type="button" class="qti-icon-btn qti-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="qti-mobile-drawer" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+  <nav class="qti-drawer" id="qti-mobile-drawer" aria-label="Mobile Navigation" hidden>
+    <a href="./compound-interest-calculator.html">Compound Interest &amp; DRIP Calculator</a>
+    <a href="./salary-to-hourly-calculator.html" class="is-active">Salary to Hourly &amp; Take-Home Calculator</a>
+    <a href="../">QTI Lab Hub (Korean Tools)</a>
+    <a href="../about.html">About QTI Lab</a>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms &amp; Disclaimer</a>
+  </nav>
+
+  <section class="shorts-hero">
+    <div class="qti-in shorts-wrap">
+      <nav class="shorts-crumb" aria-label="Breadcrumb">
+        <a href="../">Home</a><span>/</span><span>Global Tools (EN)</span><span>/</span><span>Salary to Hourly &amp; Net Pay</span>
+      </nav>
+      <h1>Salary to Hourly &amp; Take-Home Pay Calculator</h1>
+      <p class="shorts-hero-sub">2026 US Federal + FICA + State estimate · Biweekly net paycheck &amp; reverse hourly-to-salary converter</p>
+    </div>
+  </section>
+
+  <main class="qti-sec" style="padding-top:6px;">
+    <div class="qti-in shorts-wrap">
+      <section class="calc-shell is-shorts" aria-label="Annual Salary to Hourly and Take-Home Pay Calculator">
+        <div class="calc-preset-bar">
+          <span class="calc-preset-lbl">Quick Presets</span>
+          <button type="button" class="calc-preset-btn is-active" data-preset="s75">$75,000/yr · Single (40h)</button>
+          <button type="button" class="calc-preset-btn" data-preset="s110">$110,000/yr · Single · 10% 401(k)</button>
+          <button type="button" class="calc-preset-btn" data-preset="s160">$160,000/yr · Married Joint</button>
+          <button type="button" class="calc-preset-btn" data-preset="h35">Reverse: $35/hr → Annual Salary</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="calc-field is-full">
+              <label for="sh-mode">Conversion Mode</label>
+              <div class="calc-input-row">
+                <select id="sh-mode">
+                  <option value="salary-to-hourly">Annual Salary → Hourly &amp; Biweekly Take-Home</option>
+                  <option value="hourly-to-salary">Hourly Wage → Annual Salary &amp; Take-Home</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="sh-amount" id="sh-amount-lbl">Annual Gross Salary <span class="hint">Pre-tax USD</span></label>
+              <div class="calc-input-row">
+                <input id="sh-amount" type="number" min="1" max="5000000" step="1000" value="75000" />
+                <span class="calc-unit" id="sh-amount-unit">$/yr</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="sh-filing">Filing Status (2026)</label>
+              <div class="calc-input-row">
+                <select id="sh-filing">
+                  <option value="single">Single</option>
+                  <option value="mfj">Married Filing Jointly</option>
+                  <option value="hoh">Head of Household</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="sh-hours">Hours per Week <span class="hint">Standard: 40</span></label>
+              <div class="calc-input-row">
+                <input id="sh-hours" type="number" min="5" max="100" step="1" value="40" />
+                <span class="calc-unit">hrs</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="sh-weeks">Paid Weeks / Year <span class="hint">Standard: 52</span></label>
+              <div class="calc-input-row">
+                <input id="sh-weeks" type="number" min="1" max="52" step="1" value="52" />
+                <span class="calc-unit">wks</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="sh-401k">Pre-Tax 401(k) / HSA <span class="hint">% of gross</span></label>
+              <div class="calc-input-row">
+                <input id="sh-401k" type="number" min="0" max="50" step="1" value="6" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="sh-state">Est. State Tax Rate <span class="hint">0% TX/FL · 4.5% avg</span></label>
+              <div class="calc-input-row">
+                <input id="sh-state" type="number" min="0" max="14" step="0.5" value="4.5" />
+                <span class="calc-unit">%</span>
+              </div>
+            </div>
+            <div class="calc-field is-full">
+              <label for="sh-payfreq">Paycheck Frequency</label>
+              <div class="calc-input-row">
+                <select id="sh-payfreq">
+                  <option value="26">Biweekly (26 paychecks/yr)</option>
+                  <option value="24">Semi-Monthly (24 paychecks/yr)</option>
+                  <option value="12">Monthly (12 paychecks/yr)</option>
+                  <option value="52">Weekly (52 paychecks/yr)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-actions">
+              <button type="button" id="btn-sh-calc" class="qti-btn qti-btn-primary">Calculate Paycheck</button>
+              <button type="button" id="btn-sh-reset" class="qti-btn qti-btn-ghost">Reset Defaults</button>
+            </div>
+          </div>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="calc-highlight">
+              <div class="calc-highlight-lbl" id="res-sh-main-lbl">Gross Hourly Rate &amp; Estimated Biweekly Take-Home Pay</div>
+              <div class="calc-highlight-val" id="res-sh-main">$36.06/hr · $2,089/check</div>
+              <div class="calc-highlight-sub" id="res-sh-sub">Annual Gross $75,000 → Est. Annual Net $54,315 (Effective Tax 21.6% + 401k 6.0%)</div>
+            </div>
+
+            <div class="calc-kpi-grid">
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">Net Take-Home / Paycheck</div>
+                <div class="calc-kpi-val is-pos" id="res-sh-check">$2,089</div>
+                <div class="calc-kpi-sub" id="res-sh-check-sub">Biweekly (26/yr) · Gross $2,885</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">Monthly Net Take-Home</div>
+                <div class="calc-kpi-val is-pos" id="res-sh-monthly">$4,526</div>
+                <div class="calc-kpi-sub" id="res-sh-monthly-sub">Annual Net $54,315 ($26.11/hr net)</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">Federal + State Tax</div>
+                <div class="calc-kpi-val is-up" id="res-sh-inc-tax">$10,455/yr</div>
+                <div class="calc-kpi-sub" id="res-sh-inc-sub">Fed $7,282 · State $3,173</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">FICA + Pre-Tax 401(k)</div>
+                <div class="calc-kpi-val" id="res-sh-fica-401k">$10,238/yr</div>
+                <div class="calc-kpi-sub" id="res-sh-fica-sub">FICA $5,738 · 401(k) $4,500</div>
+              </div>
+            </div>
+
+            <div class="calc-bar-box">
+              <div class="calc-bar-row">
+                <div class="calc-bar-head"><span>Net Take-Home Pay</span><strong class="num" id="bar-sh-net-txt">72.4%</strong></div>
+                <div class="calc-bar-track"><div class="calc-bar-fill" id="bar-sh-net" style="width:72.4%"></div></div>
+              </div>
+              <div class="calc-bar-row">
+                <div class="calc-bar-head"><span>Federal + State Income Tax</span><strong class="num" id="bar-sh-tax-txt">13.9%</strong></div>
+                <div class="calc-bar-track"><div class="calc-bar-fill is-danger" id="bar-sh-tax" style="width:13.9%"></div></div>
+              </div>
+              <div class="calc-bar-row">
+                <div class="calc-bar-head"><span>FICA (Social Security + Medicare) + 401(k)</span><strong class="num" id="bar-sh-fica-txt">13.7%</strong></div>
+                <div class="calc-bar-track"><div class="calc-bar-fill is-alt" id="bar-sh-fica" style="width:13.7%"></div></div>
+              </div>
+            </div>
+
+            <div class="calc-status-banner" id="res-sh-note">
+              Marginal 2026 Federal bracket: 22%. Your 6% pre-tax 401(k) contribution ($4,500/yr) saves roughly $990/yr in federal income tax.
+            </div>
+          </div>
+        </div>
+
+        <details class="qti-fold" style="margin-top:12px;">
+          <summary><span class="fold-title"><span class="fold-arrow">▸</span> View Full Pay Period Breakdown (Annual / Monthly / Biweekly / Hourly)</span><span class="fold-hint">Live table</span></summary>
+          <div class="qti-fold-body" style="padding-top:12px;">
+            <div class="calc-breakdown-wrap">
+              <table class="calc-breakdown-table">
+                <thead>
+                  <tr>
+                    <th>Paycheck Line Item</th>
+                    <th class="r">Annual</th>
+                    <th class="r">Monthly</th>
+                    <th class="r">Per Paycheck</th>
+                    <th class="r">Hourly</th>
+                  </tr>
+                </thead>
+                <tbody id="res-sh-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <div class="qti-fold-stack">
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> Salary-to-Hourly Formulas, 2026 US Tax Brackets &amp; Paycheck Guide</span>
+            <span class="fold-hint">2,080-hr rule · 2026 IRS table · Quick chart</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>1. How Annual Salary to Hourly &amp; Biweekly Conversion Works</h2>
+            <p>
+              Comparing a salaried job offer against an hourly contract—or translating a headline annual compensation figure into an actual biweekly budget—requires two steps: first converting gross annual pay into per-hour and per-paycheck equivalents using exact working hours, and second subtracting federal income tax, FICA payroll taxes, state income tax, and pre-tax retirement deferrals.
+            </p>
+            <p>
+              In the United States, the standard full-time benchmark is <strong>2,080 paid hours per year</strong> (40 hours per week × 52 weeks, assuming paid time off and holidays are included in the salary). If you work unpaid vacation weeks as an independent contractor or hourly employee—for example, 50 paid weeks instead of 52—adjusting the Paid Weeks input immediately reveals your true effective hourly rate or annual earnings capacity.
+            </p>
+            <div class="formula-box">
+              1) Gross Hourly Rate = Annual Salary ÷ (Hours per Week × Paid Weeks per Year)<br />
+              2) Reverse Annual Salary = Hourly Wage × Hours per Week × Paid Weeks per Year<br />
+              3) Biweekly Gross Paycheck = Annual Salary ÷ 26 (Semi-Monthly = Annual Salary ÷ 24)<br />
+              4) Federal Taxable Income = max(0, Annual Gross − Pre-Tax 401(k)/HSA − 2026 Standard Deduction)<br />
+              5) FICA = min(Gross, $184,500) × 6.2% + Gross × 1.45% + max(0, Gross − Threshold) × 0.9%
+            </div>
+
+            <h2>2. 2026 US Federal Income Tax Brackets, Standard Deduction &amp; FICA Reference</h2>
+            <p>
+              Federal income tax in the United States is <strong>progressive</strong>: only the slice of taxable income inside each bracket is taxed at that bracket's marginal rate. That is why a Single filer earning $75,000 falls into the 22% marginal federal bracket yet pays an effective federal income tax rate near 9%–11% after the standard deduction and lower 10% and 12% tiers are applied. The table below summarizes the 2026 federal tax parameters used in this estimator.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>2026 Federal Rate</th>
+                    <th>Single Taxable Income</th>
+                    <th>Married Filing Jointly</th>
+                    <th>Head of Household</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num"><strong>Standard Deduction</strong></td>
+                    <td class="num">$16,100</td>
+                    <td class="num">$32,200</td>
+                    <td class="num">$24,150</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>10%</strong></td>
+                    <td class="num">$0 – $12,400</td>
+                    <td class="num">$0 – $24,800</td>
+                    <td class="num">$0 – $17,700</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>12%</strong></td>
+                    <td class="num">$12,401 – $50,400</td>
+                    <td class="num">$24,801 – $100,800</td>
+                    <td class="num">$17,701 – $67,450</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>22%</strong></td>
+                    <td class="num">$50,401 – $105,700</td>
+                    <td class="num">$100,801 – $211,400</td>
+                    <td class="num">$67,451 – $105,700</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>24%</strong></td>
+                    <td class="num">$105,701 – $201,775</td>
+                    <td class="num">$211,401 – $403,550</td>
+                    <td class="num">$105,701 – $201,750</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>32%</strong></td>
+                    <td class="num">$201,776 – $256,225</td>
+                    <td class="num">$403,551 – $512,450</td>
+                    <td class="num">$201,751 – $256,200</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>35%</strong></td>
+                    <td class="num">$256,226 – $640,600</td>
+                    <td class="num">$512,451 – $768,700</td>
+                    <td class="num">$256,201 – $640,600</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>37%</strong></td>
+                    <td class="num">Over $640,600</td>
+                    <td class="num">Over $768,700</td>
+                    <td class="num">Over $640,600</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>3. Quick Salary-to-Hourly Conversion Chart (40 Hours/Week, 52 Weeks)</h2>
+            <p>
+              Use this quick reference chart to benchmark common US salary tiers against hourly, monthly, and biweekly gross pay before tax withholdings. A convenient mental shortcut is to divide an annual salary by 2,000 (for instance, $80,000 ÷ 2,000 = $40/hr) and then subtract 4% to account for the exact 2,080 annual hours ($38.46/hr).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Annual Gross Salary</th>
+                    <th>Gross Hourly (2,080h)</th>
+                    <th>Monthly Gross (÷12)</th>
+                    <th>Biweekly Gross (÷26)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num"><strong>$50,000</strong></td>
+                    <td class="num">$24.04 / hr</td>
+                    <td class="num">$4,167</td>
+                    <td class="num">$1,923</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>$65,000</strong></td>
+                    <td class="num">$31.25 / hr</td>
+                    <td class="num">$5,417</td>
+                    <td class="num">$2,500</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>$75,000</strong></td>
+                    <td class="num">$36.06 / hr</td>
+                    <td class="num">$6,250</td>
+                    <td class="num">$2,885</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>$100,000</strong></td>
+                    <td class="num">$48.08 / hr</td>
+                    <td class="num">$8,333</td>
+                    <td class="num">$3,846</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>$125,000</strong></td>
+                    <td class="num">$60.10 / hr</td>
+                    <td class="num">$10,417</td>
+                    <td class="num">$4,808</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>$150,000</strong></td>
+                    <td class="num">$72.12 / hr</td>
+                    <td class="num">$12,500</td>
+                    <td class="num">$5,769</td>
+                  </tr>
+                  <tr>
+                    <td class="num"><strong>$200,000</strong></td>
+                    <td class="num">$96.15 / hr</td>
+                    <td class="num">$16,667</td>
+                    <td class="num">$7,692</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2>4. Four Practical Factors That Shift Your Real Take-Home Paycheck</h2>
+            <ol>
+              <li><strong>State Income Tax Geography (0% vs. 9%+):</strong> Nine US states—including Texas, Florida, Washington, Nevada, Tennessee, Wyoming, South Dakota, Alaska, and New Hampshire (for wage income)—levy 0% state income tax on W-2 wages. In contrast, high-bracket states like California, New York, New Jersey, and Oregon can reduce annual net pay by $5,000 to $12,000+ on a $120,000 salary.</li>
+              <li><strong>Pre-Tax 401(k), HSA, and Section 125 Health Premiums:</strong> Traditional 401(k) contributions (subject to IRS annual elective deferral limits) lower federal taxable income immediately while building retirement assets. Health Savings Account (HSA) and employer health insurance premiums paid through a Section 125 cafeteria plan are even more tax-efficient because they are typically exempt from both federal income tax and FICA.</li>
+              <li><strong>Biweekly "Three-Paycheck Months":</strong> Because 26 biweekly paychecks span 12 calendar months, most households budget on two paychecks per month (24 checks) and treat the two extra paychecks per year as dedicated cash flow for emergency funds, debt paydown, or IRA contributions.</li>
+              <li><strong>W-2 Employee vs. 1099 Contractor Comparison:</strong> If you are comparing a W-2 salary to a 1099 hourly consulting rate, remember that W-2 employers pay an additional 7.65% employer-side FICA plus benefits (health insurance, PTO, 401(k) match). A 1099 contractor generally needs a 25%–35% higher gross hourly rate to match the same net after-tax compensation and benefits package.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> Frequently Asked Questions (FAQ)</span>
+            <span class="fold-hint">5 key questions</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <h2>5. Frequently Asked Questions</h2>
+            <div class="guide-faq">
+              <details open>
+                <summary>Q1. Why is my actual paycheck slightly different from this estimate?</summary>
+                <p>Employer payroll systems also withhold employee-paid medical, dental, and vision premiums, Roth 401(k) contributions, local city/county taxes (such as NYC or Philadelphia), state disability insurance (SDI), and custom Form W-4 adjustments. Entering your combined pre-tax deferral percentage and effective state/local rate brings the estimate very close to your net deposit.</p>
+              </details>
+              <details>
+                <summary>Q2. Does Social Security tax stop once I earn over $184,500?</summary>
+                <p>Yes. Under the 2026 Social Security wage base limit of $184,500, the 6.2% employee Social Security tax caps out at $11,439 for the year. Paychecks received after your year-to-date gross wages pass $184,500 increase noticeably until January 1 of the next year, although Medicare tax (1.45% plus 0.9% over $200k/$250k) continues without an upper wage cap.</p>
+              </details>
+              <details>
+                <summary>Q3. How should I adjust Paid Weeks if I am an hourly worker without paid vacation?</summary>
+                <p>If you are paid strictly for hours worked and take two weeks of unpaid vacation plus holidays (around 10 unpaid days), set Paid Weeks per Year to 48 or 50 instead of 52. Switching the calculator to Hourly → Annual mode lets you test exact annual income under 48, 50, or 52 weeks immediately.</p>
+              </details>
+              <details>
+                <summary>Q4. Is pre-tax 401(k) capped in the calculator?</summary>
+                <p>This calculator applies your chosen percentage directly against annual gross wages so you can model combined pre-tax 401(k), HSA, and pre-tax health premiums cleanly. For traditional 401(k) alone, verify that your dollar deferral stays within the current IRS annual employee contribution limit ($24,500 standard 2026 reference, plus catch-up limits if age 50+).</p>
+              </details>
+              <details>
+                <summary>Q5. What is my net hourly wage after taxes?</summary>
+                <p>Net hourly wage equals your estimated annual take-home pay divided by total annual work hours (e.g., 2,080 hours). You can see both your Gross Hourly Rate and Net Hourly Take-Home Rate in the KPI cards and the collapsible Pay Period Breakdown table above.</p>
+              </details>
+            </div>
+          </div>
+        </details>
+
+        <details class="qti-fold">
+          <summary>
+            <span class="fold-title"><span class="fold-arrow">▸</span> Official Sources, Methodology &amp; Disclaimer</span>
+            <span class="fold-hint">2026 IRS &amp; SSA parameters</span>
+          </summary>
+          <div class="qti-fold-body qti-prose">
+            <div class="qti-meta-strip">
+              <span class="qti-meta-pill">2026 US Federal &amp; FICA Model</span>
+              <span><strong>Reviewed by:</strong> QTI Lab Quantitative Team</span>
+              <span><strong>Updated:</strong> 2026-12-04</span>
+              <span><strong>Privacy:</strong> 100% browser-local calculation</span>
+            </div>
+
+            <div class="sources-box">
+              <h3>Authoritative Reference Sources</h3>
+              <ul>
+                <li>Internal Revenue Service (IRS) — 2026 Federal Income Tax Inflation Adjustments &amp; Standard Deductions (<a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">irs.gov</a>)</li>
+                <li>Social Security Administration (SSA) — 2026 Contribution and Benefit Base ($184,500) &amp; FICA Tax Rates (<a href="https://www.ssa.gov/" target="_blank" rel="noopener noreferrer">ssa.gov</a>)</li>
+                <li>U.S. Bureau of Labor Statistics (BLS) — Standard 2,080 Annual Work-Hours Wage Conversion Methodology (<a href="https://www.bls.gov/" target="_blank" rel="noopener noreferrer">bls.gov</a>)</li>
+              </ul>
+            </div>
+
+            <div class="reviewer-box">
+              <strong>Editorial &amp; Verification Standard:</strong> Federal progressive brackets, 2026 standard deduction tiers, Social Security wage cap ($184,500), and Additional Medicare surtax thresholds ($200k/$250k) are cross-checked against official IRS and SSA schedules by the QTI Lab editorial team.
+            </div>
+
+            <div class="qti-disclaimer">
+              <strong>Disclaimer:</strong> This calculator provides generalized paycheck estimates for educational and budgeting purposes and is not tax, accounting, or legal advice. State income tax is modeled using a user-entered flat effective rate rather than state-specific progressive schedules or local municipal levies. Consult a qualified CPA or official payroll software for exact withholding figures.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <section class="qti-card qti-prose" style="max-width:100%;padding:18px 20px;">
+        <h2>6. Related Financial Calculators</h2>
+        <div class="related-grid">
+          <a class="related-card" href="./compound-interest-calculator.html">
+            <strong>Compound Interest &amp; DRIP Calculator (EN)</strong>
+            <span>Project how investing part of each biweekly paycheck compounds over 10–30 years</span>
+          </a>
+          <a class="related-card" href="../tools/salary-net-2026.html">
+            <strong>2026 Korean Annual Salary &amp; Net Pay Calculator (KR)</strong>
+            <span>Compare Korean 4-major social insurance and monthly net pay in KRW</span>
+          </a>
+          <a class="related-card" href="../tools/us-dividend-tax.html">
+            <strong>US Dividend Tax &amp; Withholding Calculator (KR)</strong>
+            <span>15% US treaty withholding and comprehensive financial income threshold check</span>
+          </a>
+          <a class="related-card" href="../">
+            <strong>QTI Lab Full Calculator Hub (12 Tools)</strong>
+            <span>Browse all Korean and English financial, tax, and procurement calculators</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="qti-footer">
+    <div class="qti-in">
+      <div class="qti-ft-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 QTI Lab (Quant &amp; Tender Intelligence Lab) · <a href="../about.html">About</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></span>
+        <span>Contact: <a href="mailto:lastima33@gmail.com">lastima33@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="qti-back-to-top" type="button" aria-label="Back to top">↑ Top</button>
+  <script defer src="../assets/js/qti-ui.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var PRESETS = {
+      s75:  { mode: "salary-to-hourly", amount: 75000,  filing: "single", hours: 40, weeks: 52, k401: 6,  state: 4.5, payfreq: "26" },
+      s110: { mode: "salary-to-hourly", amount: 110000, filing: "single", hours: 40, weeks: 52, k401: 10, state: 5.0, payfreq: "26" },
+      s160: { mode: "salary-to-hourly", amount: 160000, filing: "mfj",    hours: 40, weeks: 52, k401: 8,  state: 4.5, payfreq: "26" },
+      h35:  { mode: "hourly-to-salary", amount: 35,     filing: "single", hours: 40, weeks: 52, k401: 5,  state: 4.5, payfreq: "26" }
+    };
+
+    var STD_DED = { single: 16100, mfj: 32200, hoh: 24150 };
+    var BRACKETS = {
+      single: [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],
+      mfj:    [[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]],
+      hoh:    [[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]]
+    };
+
+    var els = {
+      mode: document.getElementById("sh-mode"),
+      amount: document.getElementById("sh-amount"),
+      filing: document.getElementById("sh-filing"),
+      hours: document.getElementById("sh-hours"),
+      weeks: document.getElementById("sh-weeks"),
+      k401: document.getElementById("sh-401k"),
+      state: document.getElementById("sh-state"),
+      payfreq: document.getElementById("sh-payfreq")
+    };
+
+    function num(el, fb) { var v = parseFloat(el && el.value); return isFinite(v) ? v : fb; }
+    function usd(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+    function usd2(v) { return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    function calcFedTax(taxable, filing) {
+      var list = BRACKETS[filing] || BRACKETS.single;
+      var tax = 0;
+      var prev = 0;
+      var marginal = 0.10;
+      for (var i = 0; i < list.length; i++) {
+        var cap = list[i][0];
+        var rate = list[i][1];
+        if (taxable > prev) {
+          var slice = Math.min(taxable, cap) - prev;
+          tax += slice * rate;
+          marginal = rate;
+          prev = cap;
+        } else {
+          break;
+        }
+      }
+      return { tax: tax, marginal: marginal };
+    }
+
+    function syncModeUI() {
+      var isRev = els.mode.value === "hourly-to-salary";
+      var lbl = document.getElementById("sh-amount-lbl");
+      var unit = document.getElementById("sh-amount-unit");
+      if (isRev) {
+        lbl.innerHTML = 'Gross Hourly Wage <span class="hint">Pre-tax USD/hr</span>';
+        unit.textContent = "$/hr";
+        els.amount.step = "1";
+      } else {
+        lbl.innerHTML = 'Annual Gross Salary <span class="hint">Pre-tax USD</span>';
+        unit.textContent = "$/yr";
+        els.amount.step = "1000";
+      }
+    }
+
+    function calculate() {
+      syncModeUI();
+      var isRev = els.mode.value === "hourly-to-salary";
+      var rawAmt = Math.max(1, num(els.amount, isRev ? 35 : 75000));
+      var filing = els.filing.value || "single";
+      var hours = Math.min(100, Math.max(1, num(els.hours, 40)));
+      var weeks = Math.min(52, Math.max(1, num(els.weeks, 52)));
+      var k401Rate = Math.min(50, Math.max(0, num(els.k401, 6))) / 100;
+      var stateRate = Math.min(15, Math.max(0, num(els.state, 4.5))) / 100;
+      var payFreq = Math.max(1, parseInt(els.payfreq.value, 10) || 26);
+
+      var totalHours = hours * weeks;
+      var annualGross = isRev ? (rawAmt * totalHours) : rawAmt;
+      var hourlyGross = annualGross / totalHours;
+
+      var preTax401k = annualGross * k401Rate;
+      var stdDed = STD_DED[filing] || 16100;
+      var fedTaxable = Math.max(0, annualGross - preTax401k - stdDed);
+      var fedRes = calcFedTax(fedTaxable, filing);
+      var fedTax = fedRes.tax;
+
+      var stateTax = Math.max(0, annualGross - preTax401k) * stateRate;
+      var ssTax = Math.min(annualGross, 184500) * 0.062;
+      var medAddThresh = filing === "mfj" ? 250000 : 200000;
+      var medTax = annualGross * 0.0145 + Math.max(0, annualGross - medAddThresh) * 0.009;
+      var ficaTax = ssTax + medTax;
+
+      var totalTaxes = fedTax + stateTax + ficaTax;
+      var totalDeductions = totalTaxes + preTax401k;
+      var annualNet = Math.max(0, annualGross - totalDeductions);
+      var hourlyNet = annualNet / totalHours;
+
+      var checkGross = annualGross / payFreq;
+      var checkNet = annualNet / payFreq;
+      var monthlyNet = annualNet / 12;
+
+      var freqLabel = payFreq === 26 ? "Biweekly (26/yr)" : (payFreq === 24 ? "Semi-Monthly (24/yr)" : (payFreq === 12 ? "Monthly (12/yr)" : "Weekly (52/yr)"));
+      var effTaxPct = annualGross > 0 ? (totalTaxes / annualGross) * 100 : 0;
+
+      if (isRev) {
+        document.getElementById("res-sh-main-lbl").textContent = "Annual Gross Salary & Estimated " + freqLabel.split(" ")[0] + " Take-Home Pay";
+        document.getElementById("res-sh-main").textContent = usd(annualGross) + "/yr · " + usd(checkNet) + "/check";
+      } else {
+        document.getElementById("res-sh-main-lbl").textContent = "Gross Hourly Rate & Estimated " + freqLabel.split(" ")[0] + " Take-Home Pay";
+        document.getElementById("res-sh-main").textContent = usd2(hourlyGross) + "/hr · " + usd(checkNet) + "/check";
+      }
+      document.getElementById("res-sh-sub").textContent =
+        "Annual Gross " + usd(annualGross) + " → Est. Annual Net " + usd(annualNet) + " (Effective Tax " + effTaxPct.toFixed(1) + "% · 401k " + (k401Rate * 100).toFixed(0) + "%)";
+
+      document.getElementById("res-sh-check").textContent = usd(checkNet);
+      document.getElementById("res-sh-check-sub").textContent = freqLabel + " · Gross " + usd(checkGross);
+
+      document.getElementById("res-sh-monthly").textContent = usd(monthlyNet);
+      document.getElementById("res-sh-monthly-sub").textContent = "Annual Net " + usd(annualNet) + " (" + usd2(hourlyNet) + "/hr net)";
+
+      document.getElementById("res-sh-inc-tax").textContent = usd(fedTax + stateTax) + "/yr";
+      document.getElementById("res-sh-inc-sub").textContent = "Fed " + usd(fedTax) + " · State " + usd(stateTax);
+
+      document.getElementById("res-sh-fica-401k").textContent = usd(ficaTax + preTax401k) + "/yr";
+      document.getElementById("res-sh-fica-sub").textContent = "FICA " + usd(ficaTax) + " · 401(k) " + usd(preTax401k);
+
+      var netPct = annualGross > 0 ? (annualNet / annualGross) * 100 : 0;
+      var incPct = annualGross > 0 ? ((fedTax + stateTax) / annualGross) * 100 : 0;
+      var ficaPct = annualGross > 0 ? ((ficaTax + preTax401k) / annualGross) * 100 : 0;
+
+      document.getElementById("bar-sh-net-txt").textContent = netPct.toFixed(1) + "%";
+      document.getElementById("bar-sh-tax-txt").textContent = incPct.toFixed(1) + "%";
+      document.getElementById("bar-sh-fica-txt").textContent = ficaPct.toFixed(1) + "%";
+      document.getElementById("bar-sh-net").style.width = netPct.toFixed(1) + "%";
+      document.getElementById("bar-sh-tax").style.width = incPct.toFixed(1) + "%";
+      document.getElementById("bar-sh-fica").style.width = ficaPct.toFixed(1) + "%";
+
+      var fedTaxNo401k = calcFedTax(Math.max(0, annualGross - stdDed), filing).tax;
+      var taxSaved401k = Math.max(0, fedTaxNo401k - fedTax);
+      var noteEl = document.getElementById("res-sh-note");
+      noteEl.className = "calc-status-banner";
+      noteEl.textContent =
+        "2026 Marginal Federal Bracket: " + Math.round(fedRes.marginal * 100) + "% (Std Deduction " + usd(stdDed) + "). " +
+        (preTax401k > 0
+          ? "Your pre-tax 401(k)/HSA deferral (" + usd(preTax401k) + "/yr) reduces federal income tax by roughly " + usd(taxSaved401k) + "/yr."
+          : "Adding a pre-tax 401(k) or HSA contribution would reduce your federal taxable income at your " + Math.round(fedRes.marginal * 100) + "% marginal rate.");
+
+      var rows = [
+        ["Gross Pay", annualGross],
+        ["Pre-Tax 401(k) / HSA (" + (k401Rate * 100).toFixed(0) + "%)", -preTax401k],
+        ["Federal Income Tax (2026 Est.)", -fedTax],
+        ["Social Security (6.2% up to $184.5k)", -ssTax],
+        ["Medicare (1.45% + 0.9% Addl.)", -medTax],
+        ["State Income Tax (" + (stateRate * 100).toFixed(1) + "% Est.)", -stateTax],
+        ["Estimated Net Take-Home Pay", annualNet]
+      ];
+      document.getElementById("res-sh-table").innerHTML = rows.map(function (r, idx) {
+        var hl = idx === rows.length - 1 ? ' class="is-hl"' : "";
+        var v = r[1];
+        var sign = v < 0 ? "−" : "";
+        var av = Math.abs(v);
+        return "<tr" + hl + "><td>" + r[0] + "</td><td class=\"r num\">" + sign + usd(av) + "</td><td class=\"r num\">" + sign + usd(av / 12) + "</td><td class=\"r num\">" + sign + usd(av / payFreq) + "</td><td class=\"r num\">" + sign + usd2(av / totalHours) + "</td></tr>";
+      }).join("");
+    }
+
+    els.mode.addEventListener("change", function () {
+      if (els.mode.value === "hourly-to-salary" && parseFloat(els.amount.value) > 1000) {
+        els.amount.value = 36;
+      } else if (els.mode.value === "salary-to-hourly" && parseFloat(els.amount.value) < 1000) {
+        els.amount.value = 75000;
+      }
+      calculate();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.querySelectorAll("[data-preset]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        els.mode.value = p.mode;
+        els.amount.value = p.amount;
+        els.filing.value = p.filing;
+        els.hours.value = p.hours;
+        els.weeks.value = p.weeks;
+        els.k401.value = p.k401;
+        els.state.value = p.state;
+        els.payfreq.value = p.payfreq;
+        calculate();
+      });
+    });
+
+    ["amount", "filing", "hours", "weeks", "k401", "state", "payfreq"].forEach(function (k) {
+      els[k].addEventListener("input", calculate);
+      els[k].addEventListener("change", calculate);
+    });
+    document.getElementById("btn-sh-calc").addEventListener("click", calculate);
+    document.getElementById("btn-sh-reset").addEventListener("click", function () {
+      document.querySelector("[data-preset='s75']").click();
+    });
+    calculate();
+  })();
+  </script>
+</body>
+</html>
