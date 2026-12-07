@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-08 06:36",
+  "updated": "2026-12-08 07:50",
   "counts": {
     "total": 85,
     "ipo": 29,
     "tender": 56
   },
   "macro_brief": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "updated_kst": "07:50 KST",
-    "v7_pct": 2.23,
-    "regime_label": "평시 · 완만 강세",
-    "regime_badge_class": "qti-b-ipo",
+    "v7_pct": -2.77,
+    "regime_label": "약세 · 조정",
+    "regime_badge_class": "qti-b-done",
     "us10y_pct": 5.02,
-    "usdkrw": 1321.0,
+    "usdkrw": 1313.0,
     "vix": 21.67,
-    "nasdaq_1d_pct": -2.37,
+    "nasdaq_1d_pct": -1.49,
     "lockup_7d_count": 1,
     "lockup_7d_eok": 55.2,
     "daily_url": "https://ipo.qtilab.com/daily/"
